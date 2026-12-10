@@ -59,7 +59,7 @@ Conventions :
 - **Identifiant** : ``EXF-bbnn``, où ``bb`` est le numéro du besoin parent principal (EXF-1901 détaille BES-F-19) et ``nn`` un numéro d'ordre. Un identifiant n'est jamais réutilisé.
 - **Parents** : le premier parent est le besoin détaillé ; une exigence qui contribue aussi à d'autres besoins les cite en parents supplémentaires.
 - **Priorité et cible** : héritées du besoin parent principal, sauf mention contraire.
-- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert, et EXF-1911 et EXF-0508, ajoutées le 10 décembre 2026 (version 1.1) et en Brouillon.
+- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert, et EXF-1911, EXF-0508 et EXF-1105 à EXF-1109, ajoutées le 10 décembre 2026 (version 1.1) et en Brouillon.
 - **Points ouverts** : un point à trancher est noté dans le champ Commentaire de l'exigence (« Point ouvert PO-xx »), avec sa décision une fois tranché, et repris dans la dernière section.
 - **Tolérance de modélisation** : écart en dessous duquel deux positions sont considérées comme confondues ; sa valeur est fixée par les exigences techniques issues de BES-T-10.
 - Les besoins des socles v2 et v3 (BES-F-13 à BES-F-16, BES-F-18) ne font l'objet ici que d'un cadrage, à détailler avant leur jalon.
@@ -1584,6 +1584,114 @@ PO-24, tranché par Fab le 18 novembre 2026. Question : Écart maximal admis par
 RELATIONS:
 - TYPE: Parent
   VALUE: BES-F-11
+
+[REQUIREMENT]
+UID: EXF-1105
+NATURE: Fonctionnel
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Caractérisation des angles
+STATEMENT: >>>
+Le logiciel doit caractériser les angles entre items adjacents :
+
+- l'angle dièdre entre deux faces qui partagent une arête, mesuré le long de cette arête (en un point choisi, ou minimum et maximum le long de l'arête quand il varie), avec la nature de l'arête : saillante ou rentrante ;
+- l'angle entre deux arêtes qui partagent un sommet, et entre deux éléments d'esquisse qui partagent un point ;
+- l'angle d'une face plane ou d'un axe par rapport aux plans et aux axes d'un repère choisi.
+
+Les angles sont donnés dans l'unité d'angle du document. Le calcul porte sur la géométrie exacte (EXF-1104).
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-21).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-11
+- TYPE: Parent
+  VALUE: BES-F-21
+
+[REQUIREMENT]
+UID: EXF-1106
+NATURE: Fonctionnel
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Encombrement
+STATEMENT: >>>
+Le logiciel doit calculer l'encombrement d'une pièce, d'une sélection ou d'un assemblage : la boîte englobante alignée sur les axes d'un repère choisi (dimensions et position), et en option la boîte englobante de plus petit volume, quelle que soit son orientation.
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-21).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-11
+- TYPE: Parent
+  VALUE: BES-F-21
+
+[REQUIREMENT]
+UID: EXF-1107
+NATURE: Fonctionnel
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Propriétés d'une section plane
+STATEMENT: >>>
+Le logiciel doit calculer, pour la section d'une pièce par un plan choisi : l'aire, le périmètre, le centre de la section, les moments quadratiques et le moment polaire par rapport à des axes choisis dans le plan, et les axes principaux de la section.
+
+Ces valeurs servent notamment au calcul de structure (BES-F-14) et aux modules métier.
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-21).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-11
+- TYPE: Parent
+  VALUE: BES-F-21
+
+[REQUIREMENT]
+UID: EXF-1108
+NATURE: Fonctionnel
+PRIORITE: Important
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Épaisseur minimale
+STATEMENT: >>>
+Le logiciel doit trouver l'épaisseur minimale d'une pièce, la localiser, et signaler les zones plus minces qu'un seuil choisi par l'utilisateur.
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-21).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-11
+- TYPE: Parent
+  VALUE: BES-F-21
+
+[REQUIREMENT]
+UID: EXF-1109
+NATURE: Fonctionnel
+PRIORITE: Important
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Analyse de dépouille
+STATEMENT: >>>
+Pour une direction de démoulage donnée, le logiciel doit classer les faces d'une pièce selon leur angle de dépouille (suffisante, insuffisante par rapport à un angle minimal choisi, nulle, ou contre-dépouille) et afficher ce classement sur le modèle. L'opération de dépouille elle-même est EXF-0108.
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-21).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-11
+- TYPE: Parent
+  VALUE: BES-F-21
 
 [[/SECTION]]
 
