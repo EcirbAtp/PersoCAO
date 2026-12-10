@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: PersoCAO – Spécification fonctionnelle
-VERSION: 1.0
+VERSION: 1.1
 
 [GRAMMAR]
 ELEMENTS:
@@ -59,7 +59,7 @@ Conventions :
 - **Identifiant** : ``EXF-bbnn``, où ``bb`` est le numéro du besoin parent principal (EXF-1901 détaille BES-F-19) et ``nn`` un numéro d'ordre. Un identifiant n'est jamais réutilisé.
 - **Parents** : le premier parent est le besoin détaillé ; une exigence qui contribue aussi à d'autres besoins les cite en parents supplémentaires.
 - **Priorité et cible** : héritées du besoin parent principal, sauf mention contraire.
-- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert.
+- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert, et EXF-1911 et EXF-0508, ajoutées le 10 décembre 2026 (version 1.1) et en Brouillon.
 - **Points ouverts** : un point à trancher est noté dans le champ Commentaire de l'exigence (« Point ouvert PO-xx »), avec sa décision une fois tranché, et repris dans la dernière section.
 - **Tolérance de modélisation** : écart en dessous duquel deux positions sont considérées comme confondues ; sa valeur est fixée par les exigences techniques issues de BES-T-10.
 - Les besoins des socles v2 et v3 (BES-F-13 à BES-F-16, BES-F-18) ne font l'objet ici que d'un cadrage, à détailler avant leur jalon.
@@ -399,6 +399,30 @@ RELATIONS:
   VALUE: BES-F-19
 - TYPE: Parent
   VALUE: BES-F-01
+
+[REQUIREMENT]
+UID: EXF-1911
+NATURE: Fonctionnel
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Contraintes associées à un élément d'esquisse
+STATEMENT: >>>
+Quand l'utilisateur sélectionne un élément d'esquisse, le logiciel doit afficher toutes les contraintes géométriques et toutes les cotes qui portent sur cet élément, ainsi que son état de contrainte (EXF-1908).
+
+- Chaque contrainte affichée désigne l'autre élément concerné, s'il y en a un.
+- Une contrainte affichée peut être sélectionnée, modifiée ou supprimée depuis cet affichage.
+- Les contraintes redondantes ou conflictuelles sont distinguées des autres.
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite d'une question de Fab (BES-F-21) : aucune exigence ne prévoyait cet affichage. La présentation (repères dans la vue, liste) relève de la spécification IHM (EXI).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-19
+- TYPE: Parent
+  VALUE: BES-F-21
 
 [[/SECTION]]
 
@@ -1338,6 +1362,30 @@ RELATIONS:
   VALUE: BES-F-05
 - TYPE: Parent
   VALUE: BES-F-01
+
+[REQUIREMENT]
+UID: EXF-0508
+NATURE: Fonctionnel
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Brouillon
+TITLE: Contraintes associées à un composant
+STATEMENT: >>>
+Quand l'utilisateur sélectionne un composant d'un assemblage, le logiciel doit afficher toutes les contraintes d'assemblage qui portent sur ce composant, ainsi que son état (EXF-0504).
+
+- Chaque contrainte affichée désigne l'autre composant et les entités concernées (faces, arêtes, axes, points, éléments de référence).
+- Une contrainte affichée peut être sélectionnée, modifiée ou supprimée depuis cet affichage.
+- Les contraintes en conflit sont distinguées des autres.
+<<<
+COMMENT: >>>
+Ajoutée le 10 décembre 2026 à la suite d'une question de Fab (BES-F-21) : aucune exigence ne prévoyait cet affichage. La présentation (repères dans la vue, liste) relève de la spécification IHM (EXI).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-F-05
+- TYPE: Parent
+  VALUE: BES-F-21
 
 [[/SECTION]]
 

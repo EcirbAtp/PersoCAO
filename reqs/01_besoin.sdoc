@@ -54,7 +54,7 @@ TITLE: Objet du document
 STATEMENT: >>>
 Ce document fixe le besoin de PersoCAO : ce que le logiciel doit permettre, pour qui, et sous quelles contraintes. C'est la première étape du V descendant. La spécification fonctionnelle (EXF) et la spécification technique (EXT) en découlent et sont validées ; la spécification IHM et l'étude de faisabilité restent à faire.
 
-Statut : tous les besoins validés par Fab le 18 novembre 2026 (v1.0). BES-F-21 (ergonomie de l'interface), ajouté le 23 novembre 2026 en vue de la spécification IHM, est en Brouillon. Pour le reste, la version 1.1 ne modifie aucun besoin : elle reporte les décisions prises depuis dans les spécifications (licence, plateformes, solveur d'esquisse, publication des exigences). Ce fichier StrictDoc (``reqs/01_besoin.sdoc``) fait foi : il porte à la fois le texte de l'expression du besoin et les besoins eux-mêmes. Le tableur de synthèse et le site HTML en sont générés.
+Statut : tous les besoins validés par Fab le 18 novembre 2026 (v1.0). BES-F-21 (ergonomie de l'interface), ajouté le 23 novembre 2026 en vue de la spécification IHM et précisé le 10 décembre 2026, est en Brouillon. Pour le reste, la version 1.1 ne modifie aucun besoin : elle reporte les décisions prises depuis dans les spécifications (licence, plateformes, solveur d'esquisse, publication des exigences). Ce fichier StrictDoc (``reqs/01_besoin.sdoc``) fait foi : il porte à la fois le texte de l'expression du besoin et les besoins eux-mêmes. Le tableur de synthèse et le site HTML en sont générés.
 <<<
 
 [[/SECTION]]
@@ -132,7 +132,7 @@ Chaque exigence porte un identifiant stable et le lien vers son parent :
 
 Une exigence sans parent, ou un besoin sans exigence ni test, est signalé automatiquement par la matrice. Exception assumée : les besoins techniques (BES-T) sont transverses et sont des racines ; ils n'ont pas de cas d'usage parent, sauf BES-T-06 rattaché à CU-06.
 
-État des exigences au 23 novembre 2026 :
+État des exigences au 10 décembre 2026 :
 
 .. list-table::
    :header-rows: 1
@@ -142,13 +142,13 @@ Une exigence sans parent, ou un besoin sans exigence ni test, est signalé autom
      - Exigences
      - Statut
    * - Besoins (``01_besoin.sdoc``)
-     - 1.0
+     - 1.1
      - 6 CU, 21 BES-F, 10 BES-T
-     - Validés le 18 novembre 2026, sauf BES-F-21 (ergonomie, ajouté le 23 novembre 2026) en Brouillon
+     - Validés le 18 novembre 2026, sauf BES-F-21 (ergonomie, ajouté le 23 novembre 2026, précisé le 10 décembre 2026) en Brouillon
    * - Spécification fonctionnelle (``02_spec_fonctionnelle.sdoc``)
-     - 1.0
-     - 112 EXF
-     - 111 validées le 23 novembre 2026 ; EXF-1909 (résolution de l'esquisse) en Brouillon tant que PO-05 est ouvert
+     - 1.1
+     - 114 EXF
+     - 111 validées le 23 novembre 2026 ; EXF-1909 (résolution de l'esquisse) en Brouillon tant que PO-05 est ouvert ; EXF-1911 et EXF-0508 (contraintes associées à l'item sélectionné), ajoutées le 10 décembre 2026, en Brouillon
    * - Spécification technique (``02_spec_technique.sdoc``)
      - 1.0
      - 51 EXT
@@ -600,23 +600,31 @@ TITLE: Ergonomie de l'interface
 STATEMENT: >>>
 Offrir une interface organisée, rapide à utiliser au clavier comme à la souris, lisible et accessible :
 
-- une fenêtre principale organisée en zones fixes : au centre, la vue de travail sur la pièce ou l'assemblage ; à gauche, l'arborescence (arbre de construction) ; à droite, un bandeau d'outils (esquisse, contraintes, mesures, etc.) sur deux colonnes d'icônes, regroupés par groupes, le groupe affiché étant choisi dans une liste déroulante en haut du bandeau ; en haut, la barre des menus classiques d'un logiciel de CAO ; en bas, une barre d'état avec des indicateurs (position de l'élément sélectionné dans le repère, nom, nature, autres à définir) ;
-- des raccourcis clavier pour les commandes courantes, dont annuler et rétablir ;
-- un thème clair et un thème sombre, chacun adapté pour garder une bonne lisibilité de l'interface et une bonne visualisation du modèle ;
-- une interface accessible (lisibilité, usage au clavier, indépendance vis-à-vis de la couleur seule).
+- une fenêtre principale organisée en zones fixes : au centre, la vue de travail sur la pièce ou l'assemblage ; à gauche, l'arborescence (arbre de construction) ; à droite, le bandeau d'outils ; en haut, la barre des menus classiques d'un logiciel de CAO ; en bas, la barre d'état ;
+- un bandeau d'outils sur deux colonnes d'icônes, regroupés par groupes, le groupe affiché étant choisi dans une liste déroulante en haut du bandeau. Les groupes sont : les outils de base d'esquisse ; les outils d'esquisse apportés par les modules installés ; les outils de contraintes et de résolution de contraintes ; les outils de mesures et de calculs (caractéristiques physiques de la pièce : masse, volume, aire, centre de gravité, inerties, voir EXF-1101 et EXF-1102) ;
+- une barre d'état qui donne, pour l'item sélectionné (d'un élément d'esquisse jusqu'à une pièce de l'assemblage) : son nom, sa nature, sa position (x, y, z), et selon l'item sa longueur, son aire ou son volume ;
+- des raccourcis clavier pour les commandes courantes : Ctrl+Z annuler ; Ctrl+Y et Ctrl+Maj+Z rétablir ; Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Maj+S nouveau, ouvrir, enregistrer, enregistrer sous ; Ctrl+W fermer ; Suppr supprimer la sélection ; Échap interrompre la commande en cours ou vider la sélection ; Entrée valider ; F2 renommer dans l'arbre ; F ajuster la vue au modèle ; touches dédiées aux vues standard (face, dessus, droite, isométrique) ; Ctrl+F rechercher dans l'arbre ; F1 aide sur l'outil actif ; Espace répéter la dernière commande. Tous les raccourcis sont personnalisables et listés dans une fenêtre d'aide ;
+- un thème clair et un thème sombre, chacun adapté pour garder une bonne lisibilité de l'interface et une bonne visualisation du modèle, avec une option pour suivre le thème du système. Dans la vue 3D, le fond, les lignes de quadrillage et les autres éléments du repère sont en nuances de gris ; les pièces sont en gris bleu ;
+- le survol et la sélection d'un item affichent son état de contrainte : rouge s'il est sous-contraint, violet s'il est sur-contraint, vert s'il est totalement contraint (état normal) ; la sélection d'un item affiche aussi toutes les contraintes qui lui sont associées (EXF-1911, EXF-0508) ;
+- une interface accessible : contrastes du texte d'au moins 4,5:1 (niveau AA des règles WCAG) dans les deux thèmes ; aucune information portée par la couleur seule (forme, icône ou texte en plus, palette lisible par les daltoniens) ; toutes les commandes accessibles au clavier, avec un focus visible ; info-bulle sur chaque icône ; échelle de l'interface et taille du texte réglables, écrans à haute densité gérés ; noms accessibles pour les lecteurs d'écran (mécanisme d'accessibilité de Qt 6) ; sensibilité de la navigation 3D réglable ;
+- en version 1, le toucher simple et le stylet utilisés comme la souris (émulation fournie par Qt 6, survol au stylet compris), avec une couche d'entrée de la vue 3D qui sépare les gestes (souris, doigt, stylet) des actions de navigation, prévue dès le jalon 1. Le mode tactile complet (navigation 3D par gestes, remplacement du survol au doigt, disposition adaptée) est prévu en version 3.
 <<<
 RATIONALE: >>>
 Les EXF et EXT imposent déjà de nombreux éléments visibles (vue 3D, arbre, retours d'état, dialogues, langue, réactivité), mais aucun besoin ne portait l'organisation de la fenêtre, les raccourcis, les thèmes ni l'accessibilité : sans ce besoin, les exigences d'interface (EXI) correspondantes n'auraient pas de parent.
 <<<
 COMMENT: >>>
-Organisation de la fenêtre, raccourcis annuler/rétablir et thèmes clair et sombre : choix de Fab du 23 novembre 2026. Le détail relève de la spécification IHM (EXI).
+Choix de Fab du 23 novembre 2026 (organisation de la fenêtre, annuler et rétablir, thèmes clair et sombre, tactile et stylet) et du 10 décembre 2026 (groupes du bandeau, barre d'état, thème du système, couleurs de la vue 3D et des états de contrainte ; raccourcis et accessibilité proposés validés). Le détail relève de la spécification IHM (EXI).
+
+Ajout du 10 décembre 2026, à valider : aucune exigence ne prévoyait que la sélection d'un item affiche toutes ses contraintes (EXF-1908 et EXF-0504 ne listent que les contraintes en conflit). EXF-1911 (esquisse) et EXF-0508 (assemblage) sont créées en Brouillon.
 
 Propositions à valider par Fab :
 
-- Raccourcis : Ctrl+Z et Ctrl+Y (ou Ctrl+Maj+Z) annuler et rétablir ; Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Maj+S nouveau, ouvrir, enregistrer, enregistrer sous ; Ctrl+W fermer ; Suppr supprimer la sélection ; Échap interrompre la commande en cours ou vider la sélection ; Entrée valider ; F2 renommer dans l'arbre ; F ajuster la vue au modèle ; touches dédiées aux vues standard (face, dessus, droite, isométrique) ; Ctrl+F rechercher dans l'arbre ; F1 aide sur l'outil actif ; Espace répéter la dernière commande. Tous les raccourcis sont personnalisables et listés dans une fenêtre d'aide.
-- Thèmes : thème du système suivi par défaut ; fond de la vue 3D, couleurs de sélection, de survol et d'état (sous-contraint, sur-contraint, en erreur) définis pour chaque thème.
-- Accessibilité : contrastes du texte d'au moins 4,5:1 (niveau AA des règles WCAG) dans les deux thèmes ; aucune information portée par la couleur seule (forme ou icône en plus, palette lisible par les daltoniens) ; toutes les commandes accessibles au clavier, avec un focus visible ; info-bulle sur chaque icône ; échelle de l'interface et taille du texte réglables, écrans à haute densité gérés ; noms accessibles pour les lecteurs d'écran (mécanisme d'accessibilité de Qt 6) ; sensibilité de la navigation 3D réglable.
-- Tactile et stylet, décidé par Fab le 23 novembre 2026 : en version 1, toucher simple et stylet utilisés comme la souris (émulation fournie par Qt 6, survol au stylet compris), échelle de l'interface réglable, et une couche d'entrée du viewer qui sépare les gestes (souris, doigt, stylet) des actions de navigation, prévue dès le jalon 1. En version 3 : navigation 3D par gestes (pincer, deux doigts), remplacement du survol au doigt, disposition adaptée au tactile.
+- Couleurs d'état et accessibilité : rouge et vert sont confondus par les daltoniens les plus courants (deutéranopes), et rouge et violet sont proches pour les protanopes ; la couleur seule contredirait donc la règle « aucune information portée par la couleur seule ». Proposition : garder les trois teintes choisies, en les ajustant pour qu'elles restent distinctes pour les daltoniens (vert tirant sur le bleu, violet tirant sur le magenta), et doubler la couleur d'un signe : icône d'état dans l'arbre, état écrit dans la barre d'état (par exemple « sous-contraint, 2 degrés de liberté »), et palette d'état personnalisable dans les préférences.
+- Survol et sélection : la mise en évidence elle-même (halo ou épaississement au survol, contour épais à la sélection) ne prend pas la couleur d'état, pour qu'on distingue l'item survolé, l'item sélectionné et leur état. Les items sans état de contrainte (face, arête, opération, pièce hors assemblage) gardent une couleur de mise en évidence neutre, propre à chaque thème. Une couleur pour l'état « en erreur » (recalcul échoué, EXF-0206) reste à choisir, distincte des trois autres.
+- Thème par défaut : suivre le thème du système.
+- Barre d'état : la position est celle du point lui-même pour un point, du centre géométrique pour une courbe, une face ou un corps, et de l'origine du repère local pour une pièce ou un composant ; elle est donnée dans le repère absolu, ou dans le repère de l'esquisse en cours d'édition, dans les unités du document. Longueur pour une courbe ou une arête, aire pour une face ou une région d'esquisse, volume pour un corps, une pièce ou un composant. La barre affiche aussi l'état de contrainte en texte (voir le premier point).
+- Groupe « mesures et calculs » : en plus de la masse, du volume, de l'aire, du centre de gravité et des inerties (EXF-1102), des mesures géométriques (EXF-1101) et des interférences (EXF-0505), proposer l'encombrement (boîte englobante dans un repère choisi), les propriétés d'une section plane (aire, centre, moments quadratiques, utiles au calcul de structure et aux modules métier), l'épaisseur minimale, l'analyse de dépouille, et l'analyse de courbure et de continuité des surfaces (BES-F-10). Les calculs retenus qui n'ont pas encore d'exigence feront l'objet de nouvelles EXF-11xx.
+- Outils d'esquisse des modules : un seul groupe, dont le contenu dépend des modules installés (plutôt qu'un groupe par module).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -909,7 +917,7 @@ STATEMENT: >>>
 - ☑ Choisir la distribution Linux de référence : Ubuntu 24.04 LTS, en x86-64 et en ARM64 (EXT-0101, 18 novembre 2026).
 - ☑ Décider si PersoCAO restera privé ou pourra être publié un jour : cela conditionne le choix de licence et les obligations liées à Qt et Open CASCADE. Décision initiale : PersoCAO restera privé. Décision du 18 novembre 2026 : le dépôt est public ; les licences GPL sont exclues des dépendances (spécification technique, EXT-0702) et PersoCAO est publié sous MPL 2.0 (EXT-0706).
 - ☐ Valider la liste des prototypes de levée de risque.
-- ☐ Valider BES-F-21 (ergonomie de l'interface) : raccourcis et accessibilité. Tactile et stylet tranchés (minimum en v1, mode tactile complet en v3).
+- ☐ Valider BES-F-21 (ergonomie de l'interface). Raccourcis, accessibilité, groupes du bandeau, barre d'état et couleurs choisis ou validés le 10 décembre 2026 ; restent les propositions du commentaire (couleurs d'état lisibles par les daltoniens, position affichée dans la barre d'état, calculs du groupe « mesures et calculs », thème par défaut), puis EXF-1911 et EXF-0508.
 - ☐ Préciser ce que recouvrent les niveaux de développement (le niveau 3 étant celui du travail graphique détaillé).
 - ☑ Choisir le nom définitif (« PersoCAO » est un nom de travail).
 - ☐ Fixer le critère mesurable de stabilité du solveur d'esquisse (PO-05) à l'issue du prototype « Solveur d'esquisse », puis valider EXF-1909.
