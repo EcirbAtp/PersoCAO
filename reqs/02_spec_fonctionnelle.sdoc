@@ -59,7 +59,7 @@ Conventions :
 - **Identifiant** : ``EXF-bbnn``, où ``bb`` est le numéro du besoin parent principal (EXF-1901 détaille BES-F-19) et ``nn`` un numéro d'ordre. Un identifiant n'est jamais réutilisé.
 - **Parents** : le premier parent est le besoin détaillé ; une exigence qui contribue aussi à d'autres besoins les cite en parents supplémentaires.
 - **Priorité et cible** : héritées du besoin parent principal, sauf mention contraire.
-- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert, et EXF-1911, EXF-0508 et EXF-1105 à EXF-1109, ajoutées le 10 décembre 2026 (version 1.1) et en Brouillon.
+- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert. EXF-1911, EXF-0508 et EXF-1105 à EXF-1109 ont été ajoutées et validées le 10 décembre 2026 (version 1.1).
 - **Points ouverts** : un point à trancher est noté dans le champ Commentaire de l'exigence (« Point ouvert PO-xx »), avec sa décision une fois tranché, et repris dans la dernière section.
 - **Tolérance de modélisation** : écart en dessous duquel deux positions sont considérées comme confondues ; sa valeur est fixée par les exigences techniques issues de BES-T-10.
 - Les besoins des socles v2 et v3 (BES-F-13 à BES-F-16, BES-F-18) ne font l'objet ici que d'un cadrage, à détailler avant leur jalon.
@@ -406,7 +406,7 @@ NATURE: Fonctionnel
 PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Contraintes associées à un élément d'esquisse
 STATEMENT: >>>
 Quand l'utilisateur sélectionne un élément d'esquisse, le logiciel doit afficher toutes les contraintes géométriques et toutes les cotes qui portent sur cet élément, ainsi que son état de contrainte (EXF-1908).
@@ -416,7 +416,7 @@ Quand l'utilisateur sélectionne un élément d'esquisse, le logiciel doit affic
 - Les contraintes redondantes ou conflictuelles sont distinguées des autres.
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite d'une question de Fab (BES-F-25) : aucune exigence ne prévoyait cet affichage. La présentation (repères dans la vue, liste) relève de la spécification IHM (EXI).
+Ajoutée le 10 décembre 2026 à la suite d'une question de Fab (BES-F-25) : aucune exigence ne prévoyait cet affichage. Validée par Fab le 10 décembre 2026. La présentation (repères dans la vue, liste) relève de la spécification IHM (EXI).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1369,7 +1369,7 @@ NATURE: Fonctionnel
 PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Contraintes associées à un composant
 STATEMENT: >>>
 Quand l'utilisateur sélectionne un composant d'un assemblage, le logiciel doit afficher toutes les contraintes d'assemblage qui portent sur ce composant, ainsi que son état (EXF-0504).
@@ -1379,7 +1379,7 @@ Quand l'utilisateur sélectionne un composant d'un assemblage, le logiciel doit 
 - Les contraintes en conflit sont distinguées des autres.
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite d'une question de Fab (BES-F-25) : aucune exigence ne prévoyait cet affichage. La présentation (repères dans la vue, liste) relève de la spécification IHM (EXI).
+Ajoutée le 10 décembre 2026 à la suite d'une question de Fab (BES-F-25) : aucune exigence ne prévoyait cet affichage. Validée par Fab le 10 décembre 2026. La présentation (repères dans la vue, liste) relève de la spécification IHM (EXI).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1591,7 +1591,7 @@ NATURE: Fonctionnel
 PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Caractérisation des angles
 STATEMENT: >>>
 Le logiciel doit caractériser les angles entre items adjacents :
@@ -1603,7 +1603,7 @@ Le logiciel doit caractériser les angles entre items adjacents :
 Les angles sont donnés dans l'unité d'angle du document. Le calcul porte sur la géométrie exacte (EXF-1104).
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22).
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1617,13 +1617,13 @@ NATURE: Fonctionnel
 PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Encombrement
 STATEMENT: >>>
 Le logiciel doit calculer l'encombrement d'une pièce, d'une sélection ou d'un assemblage : la boîte englobante alignée sur les axes d'un repère choisi (dimensions et position), et en option la boîte englobante de plus petit volume, quelle que soit son orientation.
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22).
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1637,7 +1637,7 @@ NATURE: Fonctionnel
 PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Propriétés d'une section plane
 STATEMENT: >>>
 Le logiciel doit calculer, pour la section d'une pièce par un plan choisi : l'aire, le périmètre, le centre de la section, les moments quadratiques et le moment polaire par rapport à des axes choisis dans le plan, et les axes principaux de la section.
@@ -1645,7 +1645,7 @@ Le logiciel doit calculer, pour la section d'une pièce par un plan choisi : l'a
 Ces valeurs servent notamment au calcul de structure (BES-F-14) et aux modules métier.
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22).
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1659,13 +1659,13 @@ NATURE: Fonctionnel
 PRIORITE: Important
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Épaisseur minimale
 STATEMENT: >>>
 Le logiciel doit trouver l'épaisseur minimale d'une pièce, la localiser, et signaler les zones plus minces qu'un seuil choisi par l'utilisateur.
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22).
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1679,13 +1679,13 @@ NATURE: Fonctionnel
 PRIORITE: Important
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Analyse de dépouille
 STATEMENT: >>>
 Pour une direction de démoulage donnée, le logiciel doit classer les faces d'une pièce selon leur angle de dépouille (suffisante, insuffisante par rapport à un angle minimal choisi, nulle, ou contre-dépouille) et afficher ce classement sur le modèle. L'opération de dépouille elle-même est EXF-0108.
 <<<
 COMMENT: >>>
-Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22).
+Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
 <<<
 RELATIONS:
 - TYPE: Parent
