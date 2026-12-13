@@ -637,10 +637,10 @@ VERIFICATION: Inspection
 STATUT: Validé
 TITLE: Documentation de l'interface
 STATEMENT: >>>
-Chaque élément public de l'interface d'extension est documenté (rôle, paramètres, unités, erreurs, version d'apparition), et un journal des changements est tenu pour chaque version.
+Chaque élément public de l'interface d'extension est documenté (rôle, paramètres, unités, erreurs, version d'apparition), et un journal des changements est tenu pour chaque version. Chaque version majeure est livrée avec un guide de migration qui donne, pour chaque élément retiré ou modifié de façon incompatible, ce qui le remplace et comment adapter un module.
 <<<
 ACCEPTATION: >>>
-Le générateur de documentation ne signale aucun élément public non documenté ; le journal couvre toutes les versions publiées.
+Le générateur de documentation ne signale aucun élément public non documenté ; le journal couvre toutes les versions publiées ; chaque version majeure a son guide de migration, qui couvre tous les retraits listés dans le journal.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -655,10 +655,55 @@ VERIFICATION: Inspection
 STATUT: Validé
 TITLE: Dépréciation avant retrait
 STATEMENT: >>>
-Un élément de l'interface n'est retiré qu'à une version majeure, après avoir été marqué déprécié pendant au moins une version mineure.
+Un élément de l'interface n'est retiré qu'à une version majeure, après avoir été marqué déprécié pendant au moins une version mineure. Pendant ce temps, la compilation d'un module qui l'utilise produit un avertissement qui nomme l'élément de remplacement.
 <<<
 ACCEPTATION: >>>
-Revue du journal des changements : chaque retrait est précédé d'une dépréciation dans une version mineure antérieure.
+Revue du journal des changements : chaque retrait est précédé d'une dépréciation dans une version mineure antérieure. Test : un module de test qui utilise un élément déprécié compile avec l'avertissement attendu.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-T-06
+
+[REQUIREMENT]
+UID: EXT-0607
+NATURE: Technique
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Validé
+TITLE: Modules du dépôt adaptés avec le socle
+STATEMENT: >>>
+Toute modification incompatible de l'interface d'extension est faite dans la même pull request que l'adaptation de tous les modules métier tenus dans le dépôt PersoCAO, qui se compilent et passent leurs tests contre la nouvelle interface.
+<<<
+ACCEPTATION: >>>
+L'intégration continue compile et teste chaque module métier du dépôt contre l'interface d'extension de la même révision ; une pull request qui casse un module est en échec.
+<<<
+COMMENT: >>>
+Décision de Fab du 13 décembre 2026 (analyse de cohérence du 10 décembre 2026, point M8).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: BES-T-06
+
+[REQUIREMENT]
+UID: EXT-0608
+NATURE: Technique
+PRIORITE: Indispensable
+CIBLE: Socle v1
+VERIFICATION: Test
+STATUT: Validé
+TITLE: Installation côte à côte de deux versions majeures
+STATEMENT: >>>
+Deux versions majeures différentes du socle peuvent être installées en même temps sur une machine, chacune avec ses propres modules et ses propres préférences, sans que l'installation de l'une modifie l'autre. Un projet qu'une version plus récente n'a pas réenregistré reste ouvrable par la version précédente (voir aussi EXT-0304).
+<<<
+ACCEPTATION: >>>
+Sur une machine de test, installation d'une version majeure N puis N+1 : les deux démarrent, chacune charge ses modules, et un projet enregistré par N s'ouvre dans N après avoir été ouvert sans enregistrement dans N+1.
+<<<
+RATIONALE: >>>
+Permet de garder l'ancienne version le temps d'adapter un module après une mise à jour majeure incompatible.
+<<<
+COMMENT: >>>
+Décision de Fab du 13 décembre 2026 (analyse de cohérence du 10 décembre 2026, point M8). Le socle n'offre pas deux versions majeures de l'interface à la fois.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1168,8 +1213,9 @@ Décisions de Fab des 10 et 13 décembre 2026 (analyse de cohérence du 10 déce
 - EXT-0104 : la Surface Pro X est aussi la configuration minimale ; la configuration de bureau est recommandée ; la version d'OpenGL exigée sur la Surface Pro X sera fixée par le prototype viewer 3D.
 - EXT-0101 : Windows 10 n'est visé qu'en x86-64.
 - EXT-0302, EXT-0304, EXT-0403 : « document » au lieu de « projet » pour les fichiers (un projet est un dossier de documents).
+- Mise à jour majeure incompatible du socle (BES-T-06) : dépréciation avec avertissement (EXT-0606), guide de migration (EXT-0605), modules du dépôt adaptés dans la même pull request (EXT-0607), installation côte à côte (EXT-0608) ; pas de double interface.
 
-Les exigences sont validées par Fab le 18 novembre 2026 (version 1.0) et le 13 décembre 2026 (version 1.1). Un point reste en discussion : la règle de compatibilité des modules métier lors d'une mise à jour majeure du socle (BES-T-06).
+Les exigences sont validées par Fab le 18 novembre 2026 (version 1.0) et le 13 décembre 2026 (version 1.1). Aucun point ne reste ouvert.
 <<<
 
 [[/SECTION]]

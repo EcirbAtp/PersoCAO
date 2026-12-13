@@ -151,8 +151,8 @@ Une exigence sans parent, ou un besoin sans exigence ni test, est signalé autom
      - Toutes validées : 111 le 23 novembre 2026, EXF-1911, EXF-0508 et EXF-1105 à EXF-1109 le 10 décembre 2026, EXF-1909 le 13 décembre 2026 (son critère de stabilité reste à fixer, PO-05) ; corrections de cohérence (dont pièces multi-corps en socle v1) validées le 13 décembre 2026
    * - Spécification technique (``02_spec_technique.sdoc``)
      - 1.1
-     - 51 EXT
-     - Toutes validées ; corrections de cohérence validées le 13 décembre 2026
+     - 53 EXT
+     - Toutes validées ; corrections de cohérence, EXT-0607 et EXT-0608 (mises à jour majeures du socle) validées le 13 décembre 2026
 
 Une analyse de cohérence des besoins a été menée le 18 novembre 2026 (erreurs de saisie, contradictions, doublons, termes divergents) ; tous ses arbitrages ont été appliqués dans la version 1.0. Une deuxième analyse, menée le 10 décembre 2026 sur les besoins et les deux spécifications, a été appliquée le 13 décembre 2026 (besoins 1.2, spécification fonctionnelle 1.2, spécification technique 1.1). Les points ouverts des spécifications ont été tranchés par Fab et reportés dans les exigences concernées (champ Commentaire) ; seul PO-05 reste ouvert, et PO-38 à PO-40 sont reportés au jalon de leur besoin.
 
@@ -901,7 +901,10 @@ VERIFICATION: Inspection
 STATUT: Validé
 TITLE: Interface d'extension stable
 STATEMENT: >>>
-Offrir une interface d'extension stable et versionnée, pour que les modules métier survivent aux mises à jour du socle.
+Offrir une interface d'extension stable et versionnée, pour que les modules métier survivent aux mises à jour du socle : après une mise à jour mineure, le code d'un module se recompile sans modification ; une mise à jour majeure incompatible est annoncée à l'avance par des dépréciations, livrée avec un guide de migration, et permet de garder l'ancienne version du socle installée le temps d'adapter un module.
+<<<
+COMMENT: >>>
+Règle de compatibilité lors d'une mise à jour majeure du socle décidée par Fab le 13 décembre 2026 (analyse de cohérence du 10 décembre 2026, point M8) : dépréciation préalable (EXT-0606), guide de migration (EXT-0605), modules du dépôt adaptés en même temps que le socle (EXT-0607), refus propre d'un module non adapté avec conservation de ses données (EXT-0603, EXF-0705), installation côte à côte (EXT-0608). Le socle n'offre pas deux versions majeures de l'interface à la fois.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1098,7 +1101,7 @@ STATEMENT: >>>
 - ☑ Valider BES-F-21 à BES-F-27 (ergonomie de l'interface) et les EXF qui en découlent (EXF-1911, EXF-0508, EXF-1105 à EXF-1109) : validés par Fab le 10 décembre 2026.
 - ☑ Préciser ce que recouvrent les niveaux de développement : remplacés par les cibles socle v1, v2 et v3 ; le travail graphique détaillé (icônes personnalisées des outils et des indicateurs) est prévu au socle v3, avec des icônes génériques d'ici là (13 décembre 2026).
 - ☑ Appliquer les arbitrages de l'analyse de cohérence du 10 décembre 2026 (13 décembre 2026).
-- ☐ Fixer la règle de compatibilité des modules métier lors d'une mise à jour majeure du socle (BES-T-06, EXT-0602 à EXT-0606).
+- ☑ Fixer la règle de compatibilité des modules métier lors d'une mise à jour majeure du socle : dépréciation préalable, guide de migration, modules du dépôt adaptés en même temps, refus propre, installation côte à côte (BES-T-06, EXT-0605 à EXT-0608, 13 décembre 2026).
 - ☑ Choisir le nom définitif (« PersoCAO » est un nom de travail).
 - ☐ Fixer le critère mesurable de stabilité du solveur d'esquisse (PO-05) à l'issue du prototype « Solveur d'esquisse », et le reporter dans EXF-1909 (validée le 13 décembre 2026 sous cette réserve).
 

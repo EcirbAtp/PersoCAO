@@ -75,4 +75,4 @@ Arbitrages de Fab des 10 et 13 décembre 2026, appliqués dans les besoins 1.2, 
 - M6 : tableau des états et des couleurs dans EXF-1908, auquel renvoie EXF-0504.
 - M10 : indice, auteur, date et tolérances générales ajoutés aux propriétés des articles (EXF-2001).
 - M11 : EXF-1909 validée ; son critère de stabilité reste à fixer (PO-05).
-- M8 : en discussion (règle de compatibilité des modules lors d'une mise à jour majeure du socle) ; BES-T-06 n'est pas modifié.
+- M8 : règle retenue pour une mise à jour majeure incompatible : dépréciation avec avertissement, guide de migration, modules du dépôt adaptés dans la même pull request, refus propre d'un module non adapté, installation côte à côte des deux versions (BES-T-06, EXT-0605 à EXT-0608). Pas de double interface.
