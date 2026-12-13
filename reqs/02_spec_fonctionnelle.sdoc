@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: PersoCAO – Spécification fonctionnelle
-VERSION: 1.1
+VERSION: 1.2
 
 [GRAMMAR]
 ELEMENTS:
@@ -59,7 +59,7 @@ Conventions :
 - **Identifiant** : ``EXF-bbnn``, où ``bb`` est le numéro du besoin parent principal (EXF-1901 détaille BES-F-19) et ``nn`` un numéro d'ordre. Un identifiant n'est jamais réutilisé.
 - **Parents** : le premier parent est le besoin détaillé ; une exigence qui contribue aussi à d'autres besoins les cite en parents supplémentaires.
 - **Priorité et cible** : héritées du besoin parent principal, sauf mention contraire.
-- **Statut** : exigences validées par Fab le 23 novembre 2026, sauf EXF-1909, qui reste en Brouillon tant que PO-05 est ouvert. EXF-1911, EXF-0508 et EXF-1105 à EXF-1109 ont été ajoutées et validées le 10 décembre 2026 (version 1.1).
+- **Statut** : exigences validées par Fab le 23 novembre 2026. EXF-1911, EXF-0508 et EXF-1105 à EXF-1109 ont été ajoutées et validées le 10 décembre 2026 (version 1.1). La version 1.2 (13 décembre 2026) applique les arbitrages de Fab sur l'analyse de cohérence du 10 décembre 2026 : pièces multi-corps en socle v1 (EXF-0112), priorités de EXF-1007, EXF-1108 et EXF-1109, tableau des états de contrainte (EXF-1908), propriétés du cartouche (EXF-2001), validation de EXF-1909, dont le critère de stabilité reste à fixer (PO-05).
 - **Points ouverts** : un point à trancher est noté dans le champ Commentaire de l'exigence (« Point ouvert PO-xx »), avec sa décision une fois tranché, et repris dans la dernière section.
 - **Tolérance de modélisation** : écart en dessous duquel deux positions sont considérées comme confondues ; sa valeur est fixée par les exigences techniques issues de BES-T-10.
 - Les besoins des socles v2 et v3 (BES-F-13 à BES-F-16, BES-F-18) ne font l'objet ici que d'un cadrage, à détailler avant leur jalon.
@@ -350,6 +350,32 @@ Le logiciel doit calculer et indiquer en permanence l'état de contrainte de l'e
 - sous-contrainte, avec le nombre de degrés de liberté restants ;
 - totalement contrainte ;
 - sur-contrainte : contraintes redondantes (compatibles) ou conflictuelles (incompatibles), avec la liste des contraintes et cotes concernées.
+
+Les états sont présentés ainsi (couleurs de sélection de BES-F-25, texte de la barre d'état de BES-F-23) :
+
+.. list-table::
+   :header-rows: 1
+
+   * - État
+     - Couleur
+     - Texte affiché
+   * - Sous-contraint
+     - Rouge
+     - « sous-contraint, N degrés de liberté »
+   * - Totalement contraint
+     - Vert
+     - « totalement contraint »
+   * - Sur-contraint, contraintes redondantes compatibles
+     - Violet
+     - « sur-contraint », avec les contraintes redondantes
+   * - Contraintes conflictuelles, ou esquisse non résolue après une modification en amont (EXF-0206)
+     - Noir (en erreur)
+     - « en erreur », avec la cause
+
+Une modification qui créerait un conflit n'est pas appliquée (EXF-1909) : l'état conflictuel ne survient qu'après une modification en amont.
+<<<
+COMMENT: >>>
+Tableau des états ajouté à la demande de Fab le 13 décembre 2026 (analyse de cohérence du 10 décembre 2026, point M6).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -361,7 +387,7 @@ NATURE: Fonctionnel
 PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
-STATUT: Brouillon
+STATUT: Validé
 TITLE: Résolution de l'esquisse
 STATEMENT: >>>
 Après chaque ajout ou modification de contrainte ou de cote, le logiciel doit résoudre l'esquisse.
@@ -375,6 +401,8 @@ COMMENT: >>>
 PO-04, tranché par Fab le 18 novembre 2026. Question : Valeur de la tolérance de modélisation : à fixer dans les exigences techniques (EXT issues de BES-T-10). Décision : valeurs fixées et documentées selon EXT-1002.
 
 Point ouvert PO-05 : Critère mesurable de stabilité du solveur (taille d'esquisse visée, temps de résolution) : à fixer après le prototype « Solveur d'esquisse ».
+
+Validée par Fab le 13 décembre 2026 ; le critère mesurable de stabilité (PO-05) sera ajouté à l'issue du prototype « Solveur d'esquisse ».
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -576,12 +604,12 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Corps de la pièce
 STATEMENT: >>>
-Le logiciel doit construire une pièce comme un solide résultant de la suite de ses opérations. Une opération de forme ajoute ou retire de la matière à ce solide ; la première opération qui ajoute de la matière crée le solide.
+Le logiciel doit construire une pièce à partir de la suite de ses opérations, sous la forme d'un ou de plusieurs solides appelés corps (EXF-0112). Une opération de forme ajoute ou retire de la matière au corps choisi (par défaut le corps courant) ; la première opération qui ajoute de la matière crée le premier corps, et une opération qui ajoute de la matière peut aussi créer un nouveau corps.
 
-Le solide obtenu après chaque opération est un solide valide (fermé, sans auto-intersection) calculé en géométrie exacte (BES-T-10).
+Chaque corps obtenu après chaque opération est un solide valide (fermé, sans auto-intersection) calculé en géométrie exacte (BES-T-10). Une pièce peut aussi contenir des surfaces (BES-F-10) et des éléments de construction, qui ne sont pas des corps.
 <<<
 COMMENT: >>>
-PO-08, tranché par Fab le 18 novembre 2026. Question : Pièce multi-corps (plusieurs solides disjoints ou corps de travail combinés par opérations booléennes) : à décider pour la v1. Décision : reporté au socle v3 (EXF-0112).
+PO-08, tranché par Fab le 18 novembre 2026. Question : Pièce multi-corps (plusieurs solides disjoints ou corps de travail combinés par opérations booléennes) : à décider pour la v1. Décision : reporté au socle v3 (EXF-0112). Décision révisée par Fab le 13 décembre 2026 : pièces multi-corps en socle v1 (EXF-0112).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -769,7 +797,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Symétrie
 STATEMENT: >>>
-Le logiciel doit créer le symétrique d'une ou plusieurs opérations, ou de tout le solide, par rapport à un plan ou une face plane. Le résultat reste associatif à ses sources.
+Le logiciel doit créer le symétrique d'une ou plusieurs opérations, ou d'un corps entier, par rapport à un plan ou une face plane. Le résultat reste associatif à ses sources.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -778,16 +806,20 @@ RELATIONS:
 [REQUIREMENT]
 UID: EXF-0112
 NATURE: Fonctionnel
-PRIORITE: Souhaitable
-CIBLE: Socle v3
+PRIORITE: Indispensable
+CIBLE: Socle v1
 VERIFICATION: Test
 STATUT: Validé
 TITLE: Pièce multi-corps
 STATEMENT: >>>
-Le logiciel doit permettre qu'une pièce contienne plusieurs solides (corps), disjoints ou combinés entre eux par des opérations booléennes (union, soustraction, intersection).
+Le logiciel doit permettre qu'une pièce contienne plusieurs solides (corps), et de les combiner entre eux par des opérations booléennes (union, soustraction, intersection).
+
+- Chaque corps est nommé et apparaît dans l'arbre de construction (EXF-0201).
+- Une opération s'applique au corps choisi ; les autres corps ne changent pas.
+- La pièce reste un seul document et un seul article de nomenclature (EXF-2002) ; son matériau s'applique à tous ses corps (EXF-1103).
 <<<
 RATIONALE: >>>
-Reporté au socle v3 par Fab le 18 novembre 2026 (PO-08). En socle v1, une pièce est un seul solide (EXF-0101).
+Reporté au socle v3 par Fab le 18 novembre 2026 (PO-08), puis remis en socle v1 par Fab le 13 décembre 2026 : les imports STEP et STL et la conversion de surfaces en solide produisent des pièces à plusieurs corps (EXF-0601, EXF-0605, EXF-1006).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -848,7 +880,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Arbre de construction
 STATEMENT: >>>
-Le logiciel doit présenter l'historique de chaque pièce sous forme d'une liste ordonnée des éléments de référence, esquisses et opérations, dans l'ordre où ils sont évalués.
+Le logiciel doit présenter l'historique de chaque pièce sous forme d'une liste ordonnée des éléments de référence, esquisses, opérations et corps, dans l'ordre où ils sont évalués.
 
 Pour tout élément, le logiciel doit pouvoir montrer ses parents (esquisse, faces, arêtes, paramètres utilisés) et ses dépendants (éléments qui l'utilisent).
 <<<
@@ -1148,7 +1180,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Sélection d'entités
 STATEMENT: >>>
-Le logiciel doit permettre de sélectionner une face, une arête, un sommet, une pièce, une esquisse ou un élément de référence dans la vue, avec :
+Le logiciel doit permettre de sélectionner une face, une arête, un sommet, une pièce, un corps, une esquisse ou un élément de référence dans la vue, avec :
 
 - la mise en évidence de l'entité survolée avant sélection ;
 - un filtre par type d'entité ;
@@ -1170,10 +1202,11 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Afficher et masquer
 STATEMENT: >>>
-Le logiciel doit permettre d'afficher ou de masquer individuellement des pièces, des composants, des faces, des esquisses et des éléments de référence. Masquer un élément ne le supprime pas et ne change ni les calculs ni les mesures.
+Le logiciel doit permettre d'afficher ou de masquer individuellement des pièces, des corps, des composants, des faces, des esquisses et des éléments de référence. Masquer un élément ne le supprime pas et ne change ni les calculs ni les mesures.
 
 - Afficher ou masquer est une action annulable (EXF-0301).
 - L'état d'affichage n'est pas enregistré avec le document : à la réouverture, tous les éléments sont affichés.
+- Afficher ou masquer ne marque pas le document comme modifié.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1239,7 +1272,7 @@ TITLE: Composants
 STATEMENT: >>>
 Le logiciel doit permettre d'insérer dans un assemblage des pièces et des sous-assemblages, sur autant de niveaux que nécessaire, et plusieurs instances d'un même document.
 
-Un composant est une référence au document source, pas une copie : une modification de la pièce source se répercute dans tous les assemblages qui l'utilisent. Un document source introuvable à l'ouverture est signalé, sans empêcher l'ouverture de l'assemblage.
+Un composant est une référence au document source, pas une copie : une modification de la pièce source se répercute dans tous les assemblages du projet qui l'utilisent. Un document source introuvable à l'ouverture est signalé, sans empêcher l'ouverture de l'assemblage.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1292,6 +1325,7 @@ Le logiciel doit positionner les composants pour satisfaire toutes les contraint
 
 - Déplacer à la souris un composant sous-contraint le déplace dans ses seuls degrés de liberté restants.
 - Une contrainte impossible à satisfaire n'est pas appliquée et est désignée ; les composants gardent leur dernière position valide.
+- Les couleurs et textes de ces états suivent le tableau de EXF-1908.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1406,11 +1440,16 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Propriétés des articles
 STATEMENT: >>>
-Le logiciel doit permettre de renseigner pour chaque pièce et chaque assemblage au moins une référence et une désignation, utilisées par la nomenclature. La référence est initialisée par défaut au nom du document.
+Le logiciel doit permettre de renseigner pour chaque pièce et chaque assemblage au moins une référence, une désignation, un indice, un auteur, une date et des tolérances générales, utilisés par la nomenclature et par le cartouche des mises en plan (EXF-0901). La référence est initialisée par défaut au nom du document. En socle v1, l'indice est saisi librement ; sa gestion par révisions relève de EXF-1601 (socle v2).
+<<<
+COMMENT: >>>
+Indice, auteur, date et tolérances générales ajoutés par Fab le 13 décembre 2026 pour remplir le cartouche (analyse de cohérence du 10 décembre 2026, point M10).
 <<<
 RELATIONS:
 - TYPE: Parent
   VALUE: BES-F-20
+- TYPE: Parent
+  VALUE: BES-F-09
 
 [REQUIREMENT]
 UID: EXF-2002
@@ -1537,7 +1576,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Propriétés de masse
 STATEMENT: >>>
-Le logiciel doit calculer, pour une pièce, un ensemble de pièces sélectionnées ou un assemblage : volume, aire totale, masse, centre de gravité, matrice d'inertie au centre de gravité et dans un repère choisi, moments et axes principaux d'inertie.
+Le logiciel doit calculer, pour un corps, une pièce, un ensemble de pièces sélectionnées ou un assemblage : volume, aire totale, masse, centre de gravité, matrice d'inertie au centre de gravité et dans un repère choisi, moments et axes principaux d'inertie.
 
 Pour un assemblage, chaque composant est pris avec son propre matériau.
 <<<
@@ -1554,7 +1593,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Affectation d'un matériau
 STATEMENT: >>>
-Le logiciel doit permettre d'affecter un matériau à chaque pièce, choisi dans une bibliothèque fournie ou créé par l'utilisateur. Un matériau porte au minimum un nom et une masse volumique.
+Le logiciel doit permettre d'affecter un matériau à chaque pièce, choisi dans une bibliothèque fournie ou créé par l'utilisateur. Un matériau porte au minimum un nom et une masse volumique, et facultativement un motif de hachure pour les vues en coupe (EXF-0903) ; sans motif, une hachure par défaut est utilisée.
 
 Une pièce sans matériau a une masse inconnue : le calcul de masse le signale au lieu de supposer une valeur.
 <<<
@@ -1656,7 +1695,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: EXF-1108
 NATURE: Fonctionnel
-PRIORITE: Important
+PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
 STATUT: Validé
@@ -1666,6 +1705,8 @@ Le logiciel doit trouver l'épaisseur minimale d'une pièce, la localiser, et si
 <<<
 COMMENT: >>>
 Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
+
+Priorité passée à Indispensable par Fab le 13 décembre 2026, comme son besoin parent BES-F-11.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1676,7 +1717,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: EXF-1109
 NATURE: Fonctionnel
-PRIORITE: Important
+PRIORITE: Indispensable
 CIBLE: Socle v1
 VERIFICATION: Test
 STATUT: Validé
@@ -1686,6 +1727,8 @@ Pour une direction de démoulage donnée, le logiciel doit classer les faces d'u
 <<<
 COMMENT: >>>
 Ajoutée le 10 décembre 2026 à la suite des choix de Fab sur le groupe « mesures et calculs » du bandeau d'outils (BES-F-22). Validée par Fab le 10 décembre 2026.
+
+Priorité passée à Indispensable par Fab le 13 décembre 2026, comme son besoin parent BES-F-11.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1962,7 +2005,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Conversion en solide
 STATEMENT: >>>
-Le logiciel doit convertir en solide un ensemble de surfaces qui délimite un volume fermé, et épaissir une surface ouverte d'une épaisseur donnée.
+Le logiciel doit convertir en solide un ensemble de surfaces qui délimite un volume fermé, et épaissir une surface ouverte d'une épaisseur donnée. Le solide obtenu devient un nouveau corps de la pièce, ou il est combiné à un corps existant (EXF-0112).
 
 Si l'ensemble n'est pas fermé, la conversion est refusée et les bords libres sont montrés.
 <<<
@@ -1975,7 +2018,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: EXF-1007
 NATURE: Fonctionnel
-PRIORITE: Indispensable
+PRIORITE: Important
 CIBLE: Socle v1
 VERIFICATION: Test
 STATUT: Validé
@@ -1985,6 +2028,8 @@ Le logiciel doit permettre de vérifier la continuité entre deux surfaces (éca
 <<<
 COMMENT: >>>
 PO-32, tranché par Fab le 18 novembre 2026. Question : Ajout proposé pour les formes aérodynamiques (justification de CU-05) ; à confirmer ou retirer, ainsi que la priorité. Décision : exigence conservée, priorité Indispensable.
+
+Priorité ramenée à Important par Fab le 13 décembre 2026, comme son besoin parent BES-F-10.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2013,7 +2058,7 @@ Le logiciel doit importer un fichier STEP (AP203, AP214 et AP242) contenant des 
 
 - les solides et surfaces sont lus en géométrie exacte, dans les unités déclarées par le fichier ;
 - la structure d'assemblage, les noms et les couleurs sont conservés ;
-- chaque pièce importée devient un corps sans historique, utilisable comme base d'opérations ultérieures.
+- chaque solide d'une pièce importée devient un corps sans historique de cette pièce (EXF-0112), utilisable comme base d'opérations ultérieures.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2081,7 +2126,7 @@ STATEMENT: >>>
 Le logiciel doit importer un fichier STL comme maillage. À l'import, il propose à l'utilisateur, avec un aperçu du rendu, trois usages :
 
 - maillage de référence, sur lequel les mesures sont possibles et signalées comme approchées ;
-- conversion en solide facetté, utilisable comme corps de la pièce ;
+- conversion en solide facetté, qui devient un corps de la pièce (EXF-0112) ;
 - support d'accrochage pour les esquisses (sommets et arêtes du maillage).
 <<<
 COMMENT: >>>
@@ -2142,7 +2187,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Contenu enregistré
 STATEMENT: >>>
-Le logiciel doit enregistrer tout ce qui est nécessaire pour reprendre le travail à l'identique : documents, historique complet (éléments de référence, esquisses, contraintes, cotes, opérations et leur ordre, état d'activation), paramètres et formules, composants et contraintes d'assemblage, mises en plan, propriétés, matériaux, unités. L'état d'affichage n'est pas enregistré (EXF-0404).
+Le logiciel doit enregistrer tout ce qui est nécessaire pour reprendre le travail à l'identique : documents, historique complet (éléments de référence, esquisses, contraintes, cotes, opérations et leur ordre, état d'activation, corps), paramètres et formules, composants et contraintes d'assemblage, interférences déclarées voulues (EXF-0505), numéros de repère et exclusions de la nomenclature (EXF-2004, EXF-2005), mises en plan, propriétés, matériaux, unités. L'état d'affichage n'est pas enregistré (EXF-0404).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2394,7 +2439,7 @@ STATEMENT: >>>
 Le logiciel doit calculer en élasticité linéaire statique les déplacements et les contraintes d'une pièce ou d'un assemblage, à partir du matériau des pièces (BES-F-11), de conditions aux limites et de chargements définis par l'utilisateur, et vérifier ses résultats sur des cas de référence.
 <<<
 COMMENT: >>>
-PO-38, tranché par Fab le 18 novembre 2026. Question : Types d'analyse au-delà du statique linéaire (modal, thermique, non linéaire) : à définir pour le socle v2. Décision : à définir au moment du jalon.
+PO-38, tranché par Fab le 18 novembre 2026. Question : Types d'analyse au-delà du statique linéaire (modal, thermique, non linéaire) : à définir pour le socle v2. Reporté : à définir au moment du jalon.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2424,7 +2469,7 @@ STATEMENT: >>>
 Le logiciel doit calculer des trajectoires d'outil à partir de la géométrie d'une pièce, d'un brut et d'outils définis par l'utilisateur, les simuler, et les exporter dans un programme pour machine à commande numérique.
 <<<
 COMMENT: >>>
-PO-39, tranché par Fab le 18 novembre 2026. Question : Types d'usinage (fraisage 2,5 axes, 3 axes, tournage) et post-processeurs visés : à définir pour le socle v2. Décision : à définir au moment du jalon.
+PO-39, tranché par Fab le 18 novembre 2026. Question : Types d'usinage (fraisage 2,5 axes, 3 axes, tournage) et post-processeurs visés : à définir pour le socle v2. Reporté : à définir au moment du jalon.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2509,7 +2554,7 @@ STATEMENT: >>>
 Le logiciel doit proposer de reconstruire une pièce 3D à partir de vues 2D cotées (issues d'une mise en plan ou d'un DXF), en produisant un historique paramétrique modifiable, et signaler les vues incohérentes entre elles.
 <<<
 COMMENT: >>>
-PO-40, tranché par Fab le 18 novembre 2026. Question : Sources acceptées (mises en plan PersoCAO seulement, ou DXF tiers) et niveau d'automatisation attendu : à définir pour le socle v3. Décision : à définir au moment du jalon.
+PO-40, tranché par Fab le 18 novembre 2026. Question : Sources acceptées (mises en plan PersoCAO seulement, ou DXF tiers) et niveau d'automatisation attendu : à définir pour le socle v3. Reporté : à définir au moment du jalon.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2522,7 +2567,7 @@ TITLE: Points ouverts et décisions
 
 [TEXT]
 STATEMENT: >>>
-Points soulevés par la version 0.1, tranchés par Fab le 18 novembre 2026, sauf PO-05 qui attend le prototype « Solveur d'esquisse ». Chaque décision est aussi notée dans l'exigence concernée.
+Points soulevés par la version 0.1, tranchés par Fab le 18 novembre 2026, sauf PO-05 qui attend le prototype « Solveur d'esquisse », et PO-38 à PO-40, reportés au jalon de leur besoin. Chaque décision est aussi notée dans l'exigence concernée.
 
 - **PO-01** (EXF-1705) : Liste des unités proposées : à fixer (proposition : mm, cm, m, in pour les longueurs ; degré et radian pour les angles ; g et kg pour les masses). *Décision :* proposition retenue.
 - **PO-02** (EXF-1902) : Liste des outils d'esquisse à valider par Fab (commentaire de BES-F-19). *Décision :* liste actuelle validée ; elle pourra évoluer.
@@ -2531,7 +2576,7 @@ Points soulevés par la version 0.1, tranchés par Fab le 18 novembre 2026, sauf
 - **PO-05** (EXF-1909) : Critère mesurable de stabilité du solveur (taille d'esquisse visée, temps de résolution) : à fixer après le prototype « Solveur d'esquisse ». *Reste ouvert.*
 - **PO-06** (EXF-1201) : Sensibilité à la casse des noms et acceptation des lettres accentuées : à trancher. *Décision :* lettres non accentuées seulement, conversion automatique en majuscules, nom par défaut avec numéro incrémenté.
 - **PO-07** (EXF-1206) : Portée des paramètres entre documents (assemblage vers pièce, pièce vers pièce, fichier de paramètres partagé) : à trancher, avec son effet sur une pièce ouverte seule. *Décision :* assemblage pilote les pièces ; en cas d'écart sur une cote commune, arbitrage proposé à l'utilisateur.
-- **PO-08** (EXF-0101) : Pièce multi-corps (plusieurs solides disjoints ou corps de travail combinés par opérations booléennes) : à décider pour la v1. *Décision :* reporté au socle v3 (EXF-0112).
+- **PO-08** (EXF-0101) : Pièce multi-corps (plusieurs solides disjoints ou corps de travail combinés par opérations booléennes) : à décider pour la v1. *Décision :* reporté au socle v3 (EXF-0112) ; décision révisée le 13 décembre 2026 : multi-corps en socle v1.
 - **PO-09** (EXF-0105) : Bibliothèque de dimensions normalisées (trous de passage, lamages et taraudages ISO métriques) : à inclure ou non en v1, et liste des normes. *Décision :* bibliothèque incluse en v1, normes ISO usuelles.
 - **PO-10** (EXF-0106) : Congé à rayon variable, et congé entre faces (non limité aux arêtes) : v1 ou plus tard ? *Décision :* reporté au socle v3 (EXF-0113).
 - **PO-11** (EXF-0109) : Épaisseurs différentes par face : v1 ou plus tard ? *Décision :* reporté au socle v3 (EXF-0114).
@@ -2555,15 +2600,15 @@ Points soulevés par la version 0.1, tranchés par Fab le 18 novembre 2026, sauf
 - **PO-29** (EXF-0907) : Version de DXF produite : à fixer. *Décision :* choix à l'export, DXF 2013 par défaut, R12 en option.
 - **PO-30** (EXF-0907) : Export d'une vue seule en vraie grandeur (sans cadre), par exemple pour la découpe : v1 ? *Décision :* reporté au socle v3 (EXF-0908).
 - **PO-31** (EXF-1001) : Liste des outils de surfaces et de courbes à valider par Fab (commentaire de CU-05). *Décision :* liste validée ; elle pourra évoluer.
-- **PO-32** (EXF-1007) : Ajout proposé pour les formes aérodynamiques (justification de CU-05) ; à confirmer ou retirer, ainsi que la priorité. *Décision :* exigence conservée, priorité Indispensable.
+- **PO-32** (EXF-1007) : Ajout proposé pour les formes aérodynamiques (justification de CU-05) ; à confirmer ou retirer, ainsi que la priorité. *Décision :* exigence conservée, priorité Indispensable ; ramenée à Important le 13 décembre 2026, comme BES-F-10.
 - **PO-33** (EXF-0602) : Protocole d'application par défaut à l'export (AP214 ou AP242). *Décision :* choix à l'export, AP242 par défaut, AP214 en option.
 - **PO-34** (EXF-0605) : Usages d'un maillage importé : mesures approchées, conversion en solide facetté, accrochage d'esquisse ? À préciser. *Décision :* trois usages proposés à l'import, avec aperçu du rendu.
 - **PO-35** (EXF-0703) : Organisation du projet sur disque (un fichier par document, un fichier unique ou un dossier) et chemins entre documents : relève de la conception, mais le choix est visible pour l'utilisateur ; à valider. *Décision :* un dossier projet, un fichier conteneur par document ; un document venant d'un autre projet y est copié.
 - **PO-36** (EXF-0802) : Prise en compte de l'activation ou de la désactivation : immédiate ou au prochain démarrage ? *Décision :* au prochain démarrage.
 - **PO-37** (EXF-1301) : Enregistreur de macros (actions de l'utilisateur traduites en script) : à prévoir ? *Décision :* oui.
-- **PO-38** (EXF-1402) : Types d'analyse au-delà du statique linéaire (modal, thermique, non linéaire) : à définir pour le socle v2. *Décision :* à définir au moment du jalon.
-- **PO-39** (EXF-1501) : Types d'usinage (fraisage 2,5 axes, 3 axes, tournage) et post-processeurs visés : à définir pour le socle v2. *Décision :* à définir au moment du jalon.
-- **PO-40** (EXF-1801) : Sources acceptées (mises en plan PersoCAO seulement, ou DXF tiers) et niveau d'automatisation attendu : à définir pour le socle v3. *Décision :* à définir au moment du jalon.
+- **PO-38** (EXF-1402) : Types d'analyse au-delà du statique linéaire (modal, thermique, non linéaire) : à définir pour le socle v2. *Reporté :* à définir au moment du jalon.
+- **PO-39** (EXF-1501) : Types d'usinage (fraisage 2,5 axes, 3 axes, tournage) et post-processeurs visés : à définir pour le socle v2. *Reporté :* à définir au moment du jalon.
+- **PO-40** (EXF-1801) : Sources acceptées (mises en plan PersoCAO seulement, ou DXF tiers) et niveau d'automatisation attendu : à définir pour le socle v3. *Reporté :* à définir au moment du jalon.
 <<<
 
 [[/SECTION]]

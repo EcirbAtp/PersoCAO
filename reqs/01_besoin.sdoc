@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: PersoCAO – Expression du besoin
-VERSION: 1.1
+VERSION: 1.2
 
 [GRAMMAR]
 ELEMENTS:
@@ -54,7 +54,7 @@ TITLE: Objet du document
 STATEMENT: >>>
 Ce document fixe le besoin de PersoCAO : ce que le logiciel doit permettre, pour qui, et sous quelles contraintes. C'est la première étape du V descendant. La spécification fonctionnelle (EXF) et la spécification technique (EXT) en découlent et sont validées ; la spécification IHM et l'étude de faisabilité restent à faire.
 
-Statut : besoins validés par Fab le 18 novembre 2026 (v1.0). Les besoins d'ergonomie de l'interface BES-F-21 à BES-F-27, ajoutés en vue de la spécification IHM (le 23 novembre 2026, puis précisés et découpés le 10 décembre 2026), ont été validés par Fab le 10 décembre 2026. Pour le reste, la version 1.1 ne modifie aucun besoin : elle reporte les décisions prises depuis dans les spécifications (licence, plateformes, solveur d'esquisse, publication des exigences). Ce fichier StrictDoc (``reqs/01_besoin.sdoc``) fait foi : il porte à la fois le texte de l'expression du besoin et les besoins eux-mêmes. Le tableur de synthèse et le site HTML en sont générés.
+Statut : besoins validés par Fab le 18 novembre 2026 (v1.0). Les besoins d'ergonomie de l'interface BES-F-21 à BES-F-27, ajoutés en vue de la spécification IHM (le 23 novembre 2026, puis précisés et découpés le 10 décembre 2026), ont été validés par Fab le 10 décembre 2026. La version 1.1 reportait les décisions prises dans les spécifications (licence, plateformes, solveur d'esquisse, publication des exigences). La version 1.2 (13 décembre 2026) applique les arbitrages de Fab sur l'analyse de cohérence du 10 décembre 2026 : groupes du bandeau d'outils (BES-F-22), langage des modules métier, configurations matérielles, cibles socle v1, v2 et v3, rattachements et termes. Ce fichier StrictDoc (``reqs/01_besoin.sdoc``) fait foi : il porte à la fois le texte de l'expression du besoin et les besoins eux-mêmes. Le tableur de synthèse et le site HTML en sont générés.
 <<<
 
 [[/SECTION]]
@@ -66,7 +66,7 @@ TITLE: Contexte et finalité
 STATEMENT: >>>
 PersoCAO est un logiciel de modélisation 3D de mécanique générale, pour un usage personnel. Son code est original ; il s'appuie sur des bibliothèques open source (noyau géométrique, interface, solveur d'esquisse) dont la licence est compatible avec un dépôt public (BES-T-07) : licences permissives ou à copyleft faible (LGPL, MPL) admises, GPL et AGPL exclues (EXT-0702). Le code propre au projet est publié sous licence MPL 2.0 (EXT-0706). Il offre un socle de CAO mécanique complet, auquel s'ajoutent des modules métier installables séparément (aéronautique, automobile, marine, spatial).
 
-Il fonctionne sans cloud, sans gestion de licences et avec des formats ouverts uniquement. Aucune ressemblance avec un logiciel existant n'est recherchée ; l'aspect graphique sera travaillé en détail au niveau 3 du développement.
+Il fonctionne sans cloud, sans gestion de licences et avec des formats ouverts uniquement. Aucune ressemblance avec un logiciel existant n'est recherchée ; l'aspect graphique de base (organisation de la fenêtre, thèmes, couleurs d'état) est fixé dès le socle v1 (BES-F-21 à BES-F-27), avec des icônes génériques ; les icônes des outils et des indicateurs, qui porteront la touche personnelle de Fab, seront dessinées au socle v3, une fois les fonctions du logiciel bien implémentées.
 <<<
 
 [[/SECTION]]
@@ -80,16 +80,16 @@ Le logiciel se compose d'un socle de mécanique générale, livré en premier, e
 
 Le champ « Cible » des besoins prend l'une des valeurs suivantes :
 
-- **Socle v1** : pièces, esquisses, assemblages, nomenclature, mises en plan, surfaces, mesures, paramètres, échanges de fichiers, gestionnaire de modules (jalons 1 à 5).
+- **Socle v1** : pièces (multi-corps compris), esquisses, assemblages, nomenclature, mises en plan, surfaces, mesures, paramètres, échanges de fichiers, gestionnaire de modules, interface (BES-F-21 à BES-F-27) (jalons 1 à 5).
 - **Socle v2** : macros (BES-F-13), module de calcul de structure, résistance des matériaux et éléments finis (BES-F-14), usinage (BES-F-15), gestion de données produit légère (BES-F-16).
-- **Socle v3** : reconstruction d'une pièce depuis sa mise en plan (BES-F-18).
+- **Socle v3** : reconstruction d'une pièce depuis sa mise en plan (BES-F-18), congés avancés (EXF-0113), coque à épaisseurs multiples (EXF-0114), export d'une vue seule en vraie grandeur (EXF-0908), mode tactile complet (BES-F-27), icônes personnalisées des outils et des indicateurs.
 - **Modules métier (après le socle v1)** : aéronautique, automobile, marine, spatial. Leur contenu sera spécifié module par module.
 - **Évolution très ultérieure** : portage macOS, puis un module pour graphistes (2D et 3D) lié à ce portage.
 
 .. image:: _assets/perimetre_socle_modules.png
    :alt: Découpage socle et modules
 
-Le socle est livré seul en version 1 ; chaque module métier s'y branche ensuite sans le modifier.
+Le socle est livré seul en socle v1 ; chaque module métier s'y branche ensuite sans le modifier.
 <<<
 
 [[/SECTION]]
@@ -130,9 +130,9 @@ Chaque exigence porte un identifiant stable et le lien vers son parent :
      - Test de vérification
      - Plans de test (branche montante du V)
 
-Une exigence sans parent, ou un besoin sans exigence ni test, est signalé automatiquement par la matrice. Exception assumée : les besoins techniques (BES-T) sont transverses et sont des racines ; ils n'ont pas de cas d'usage parent, sauf BES-T-06 rattaché à CU-06.
+Une exigence sans parent, ou un besoin sans exigence ni test, est signalé automatiquement par la matrice. Exception assumée : les besoins techniques (BES-T) sont transverses et sont des racines ; ils n'ont pas de cas d'usage parent, sauf BES-T-06 rattaché à CU-06. Les besoins d'interface BES-F-21, 23, 24, 26 et 27 n'ont pas encore d'exigence dérivée : leurs exigences (EXI) viendront avec la spécification IHM.
 
-État des exigences au 10 décembre 2026 :
+État des exigences au 13 décembre 2026 :
 
 .. list-table::
    :header-rows: 1
@@ -142,19 +142,19 @@ Une exigence sans parent, ou un besoin sans exigence ni test, est signalé autom
      - Exigences
      - Statut
    * - Besoins (``01_besoin.sdoc``)
-     - 1.1
+     - 1.2
      - 6 CU, 27 BES-F, 10 BES-T
-     - Validés le 18 novembre 2026 ; BES-F-21 à BES-F-27 (ergonomie de l'interface) validés le 10 décembre 2026
+     - Validés le 18 novembre 2026 ; BES-F-21 à BES-F-27 (ergonomie de l'interface) validés le 10 décembre 2026 ; corrections de cohérence validées le 13 décembre 2026
    * - Spécification fonctionnelle (``02_spec_fonctionnelle.sdoc``)
-     - 1.1
+     - 1.2
      - 119 EXF
-     - 111 validées le 23 novembre 2026 ; EXF-1911 et EXF-0508 (contraintes associées à l'item sélectionné) et EXF-1105 à EXF-1109 (mesures et analyses), ajoutées et validées le 10 décembre 2026 ; EXF-1909 (résolution de l'esquisse) en Brouillon tant que PO-05 est ouvert
+     - Toutes validées : 111 le 23 novembre 2026, EXF-1911, EXF-0508 et EXF-1105 à EXF-1109 le 10 décembre 2026, EXF-1909 le 13 décembre 2026 (son critère de stabilité reste à fixer, PO-05) ; corrections de cohérence (dont pièces multi-corps en socle v1) validées le 13 décembre 2026
    * - Spécification technique (``02_spec_technique.sdoc``)
-     - 1.0
-     - 51 EXT
-     - Toutes validées
+     - 1.1
+     - 53 EXT
+     - Toutes validées ; corrections de cohérence, EXT-0607 et EXT-0608 (mises à jour majeures du socle) validées le 13 décembre 2026
 
-Une analyse de cohérence des besoins a été menée le 18 novembre 2026 (erreurs de saisie, contradictions, doublons, termes divergents) ; tous ses arbitrages ont été appliqués dans la version 1.0. Les points ouverts des spécifications ont été tranchés par Fab et reportés dans les exigences concernées (champ Commentaire) ; seul PO-05 reste ouvert.
+Une analyse de cohérence des besoins a été menée le 18 novembre 2026 (erreurs de saisie, contradictions, doublons, termes divergents) ; tous ses arbitrages ont été appliqués dans la version 1.0. Une deuxième analyse, menée le 10 décembre 2026 sur les besoins et les deux spécifications, a été appliquée le 13 décembre 2026 (besoins 1.2, spécification fonctionnelle 1.2, spécification technique 1.1). Les points ouverts des spécifications ont été tranchés par Fab et reportés dans les exigences concernées (champ Commentaire) ; seul PO-05 reste ouvert, et PO-38 à PO-40 sont reportés au jalon de leur besoin.
 
 À chaque pull request qui touche aux exigences, le workflow GitHub ``Exigences`` valide les ``.sdoc`` et produit les vues ; à chaque mise à jour de ``main``, le site HTML des exigences est publié sur GitHub Pages : https://ecirbatp.github.io/PersoCAO/.
 <<<
@@ -217,7 +217,7 @@ RATIONALE: >>>
 Permettre la création de formes aérodynamiques complexes.
 <<<
 COMMENT: >>>
-Les outils seront à valider par Fab.
+Outils de surfaces et de courbes validés par Fab le 18 novembre 2026 (PO-31, spécification fonctionnelle).
 <<<
 
 [REQUIREMENT]
@@ -236,7 +236,7 @@ TITLE: Besoins fonctionnels
 
 [TEXT]
 STATEMENT: >>>
-Vingt et un besoins de haut niveau, dont 15 indispensables pour le socle v1. Chacun sera détaillé en exigences vérifiables dans la spécification fonctionnelle. Priorités : Indispensable (sans lui, pas de version 1), Important (version 1 si possible), Souhaitable (plus tard).
+Vingt-sept besoins de haut niveau, dont 21 indispensables pour le socle v1. Chacun sera détaillé en exigences vérifiables dans la spécification fonctionnelle. Priorités : Indispensable (sans lui, pas de socle v1), Important (socle v1 si possible), Souhaitable (plus tard).
 <<<
 
 [REQUIREMENT]
@@ -425,7 +425,7 @@ STATEMENT: >>>
 Mesurer et analyser : distances, angles, volume, masse, centre de gravité, inerties. Affecter un matériau à chaque pièce.
 <<<
 RATIONALE: >>>
-Pour l'affichage et les autres analyses.
+Le matériau donne la masse, les propriétés de masse et la nomenclature (EXF-1102, EXF-2002).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -561,7 +561,7 @@ STATEMENT: >>>
 Créer une esquisse 2D contrainte sur une face plane ou un plan (principal, de repère local ou de coupe…), avec contraintes géométriques et cotes.
 <<<
 COMMENT: >>>
-Les outils d'esquisse seront à valider par Fab.
+Outils d'esquisse validés par Fab le 18 novembre 2026 (PO-02, spécification fonctionnelle).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -598,7 +598,7 @@ VERIFICATION: Démonstration
 STATUT: Validé
 TITLE: Organisation de la fenêtre
 STATEMENT: >>>
-Organiser la fenêtre principale en zones fixes : au centre, la vue de travail sur la pièce ou l'assemblage ; à gauche, l'arborescence (arbre de construction) ; à droite, le bandeau d'outils (BES-F-22) ; en haut, la barre des menus classiques d'un logiciel de CAO ; en bas, la barre d'état (BES-F-23).
+Organiser la fenêtre principale en zones fixes : au centre, la vue de travail sur la pièce, l'assemblage ou la mise en plan ; à gauche, l'arborescence (arbre de construction) ; à droite, le bandeau d'outils (BES-F-22) ; en haut, la barre des menus classiques d'un logiciel de CAO ; en bas, la barre d'état (BES-F-23).
 <<<
 RATIONALE: >>>
 Les EXF et EXT imposent déjà de nombreux éléments visibles (vue 3D, arbre, retours d'état, dialogues, langue, réactivité), mais aucun besoin ne portait l'organisation de la fenêtre, les raccourcis, les thèmes ni l'accessibilité : sans les besoins BES-F-21 à BES-F-27, les exigences d'interface (EXI) correspondantes n'auraient pas de parent.
@@ -614,7 +614,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [REQUIREMENT]
 UID: BES-F-22
@@ -625,15 +629,28 @@ VERIFICATION: Démonstration
 STATUT: Validé
 TITLE: Bandeau d'outils
 STATEMENT: >>>
-Présenter les outils sur deux colonnes d'icônes, regroupés en groupes ; le groupe affiché est choisi dans une liste déroulante en haut du bandeau. Les groupes sont :
+Présenter les outils sur deux colonnes d'icônes, regroupés en groupes ; le groupe affiché est choisi dans une liste déroulante en haut du bandeau, qui ne propose que les groupes utiles au document ouvert :
+
+- pièce : esquisse de base, esquisse des modules, contraintes, opérations de pièce, opérations de surfaces, éléments de référence et repères, mesures et calculs ;
+- assemblage : opérations d'assemblage, éléments de référence et repères, mesures et calculs ;
+- mise en plan : outils de mise en plan.
+
+Les groupes sont :
 
 - les outils de base d'esquisse ;
 - les outils d'esquisse apportés par les modules installés, réunis dans un seul groupe dont le contenu dépend des modules installés ;
 - les outils de contraintes et de résolution de contraintes ;
+- les opérations de pièce (BES-F-01) : extrusion, poche, révolution et gorge, perçage, congé, chanfrein, dépouille, coque, répétitions, symétrie, opérations booléennes entre corps ;
+- les opérations de surfaces (BES-F-10) : courbes 3D (spline 3D, hélice, courbe projetée, intersection de surfaces), balayage, lissage, raccordement (G0, G1, G2), remplissage d'un contour, extrusion et révolution en surface, coupe, prolongement et couture de surfaces, conversion en solide et épaississement ;
+- les opérations d'assemblage (BES-F-05) : insertion de composants (pièces, sous-assemblages, instances), fixation et libération, contraintes de position (coïncidence, contact, distance, angle, parallélisme, perpendicularité, concentricité), déplacement dans les degrés de liberté restants, modification d'une pièce et conception d'une nouvelle pièce dans l'assemblage, pilotage des paramètres des pièces, exclusion d'un composant de la nomenclature ;
+- les éléments de référence et repères (BES-F-17) : points, axes, plans, repères locaux ;
+- les outils de mise en plan (BES-F-09) : feuille et cartouche, vues, coupes, cotation, tolérances et annotations, nomenclature et bulles de repère, export PDF et DXF ;
 - les outils de mesures et de calculs (BES-F-11) : mesures géométriques et caractérisation des angles, masse, volume, aire, centre de gravité, inerties, encombrement, propriétés de section, épaisseur minimale, analyse de dépouille, analyse de continuité et de courbure, interférences. Les modules métier peuvent y ajouter leurs propres mesures.
 <<<
 COMMENT: >>>
 Choix de Fab du 23 novembre 2026 (deux colonnes, liste déroulante) et du 10 décembre 2026 (groupes, contenu du groupe « mesures et calculs », un seul groupe pour les outils d'esquisse des modules). Mesures détaillées par EXF-1101, EXF-1102, EXF-1105 à EXF-1109, EXF-1007 et EXF-0505.
+
+Groupes d'opérations de pièce, de surfaces, d'assemblage, d'éléments de référence et de mise en plan, et liste déroulante limitée aux groupes utiles au document ouvert : choix de Fab du 10 décembre 2026 (analyse de cohérence, point H3). Le contenu de ces groupes reprend les EXF validées.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -643,7 +660,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [REQUIREMENT]
 UID: BES-F-23
@@ -667,7 +688,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [REQUIREMENT]
 UID: BES-F-24
@@ -678,10 +703,10 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Raccourcis clavier
 STATEMENT: >>>
-Offrir des raccourcis clavier pour les commandes courantes, personnalisables et listés dans une fenêtre d'aide : Ctrl+Z annuler ; Ctrl+Y et Ctrl+Maj+Z rétablir ; Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Maj+S nouveau, ouvrir, enregistrer, enregistrer sous ; Ctrl+W fermer ; Suppr supprimer la sélection ; Échap interrompre la commande en cours ou vider la sélection ; Entrée valider ; F2 renommer dans l'arbre ; F ajuster la vue au modèle ; touches dédiées aux vues standard (face, dessus, droite, isométrique) ; Ctrl+F rechercher dans l'arbre ; F1 aide sur l'outil actif ; Espace répéter la dernière commande.
+Offrir des raccourcis clavier pour les commandes courantes, personnalisables et listés dans une fenêtre d'aide : Ctrl+Z annuler ; Ctrl+Y et Ctrl+Maj+Z rétablir ; Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Maj+S nouveau, ouvrir, enregistrer, enregistrer sous ; Ctrl+W fermer ; Suppr supprimer la sélection ; Échap interrompre la commande en cours ou vider la sélection ; Entrée valider ; F2 renommer dans l'arbre ; F ajuster la vue au modèle ; touches dédiées aux vues standard (face, dessus, droite, isométrique) ; Ctrl+F rechercher dans l'arbre ; F1 aide sur l'outil actif ; Espace répéter la dernière commande. Les raccourcis sans touche Ctrl (F, Suppr, Espace, Entrée, F2) ne sont pas actifs pendant la saisie dans un champ de texte ou de valeur.
 <<<
 COMMENT: >>>
-Annuler et rétablir : choix de Fab du 23 novembre 2026. Liste proposée, validée par Fab le 10 décembre 2026.
+Annuler et rétablir : choix de Fab du 23 novembre 2026. Liste proposée, validée par Fab le 10 décembre 2026. Raccourcis sans Ctrl inactifs pendant une saisie : validé par Fab le 13 décembre 2026.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -691,7 +716,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [REQUIREMENT]
 UID: BES-F-25
@@ -723,7 +752,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [REQUIREMENT]
 UID: BES-F-26
@@ -747,7 +780,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [REQUIREMENT]
 UID: BES-F-27
@@ -758,7 +795,7 @@ VERIFICATION: Démonstration
 STATUT: Validé
 TITLE: Tactile et stylet
 STATEMENT: >>>
-Permettre en version 1 d'utiliser le toucher simple et le stylet comme la souris (émulation fournie par Qt 6, survol au stylet compris), avec une couche d'entrée de la vue 3D qui sépare les gestes (souris, doigt, stylet) des actions de navigation, prévue dès le jalon 1. Le mode tactile complet (navigation 3D par gestes, remplacement du survol au doigt, disposition adaptée) est prévu en version 3.
+Permettre dès le socle v1 d'utiliser le toucher simple et le stylet comme la souris (émulation fournie par Qt 6, survol au stylet compris), avec une couche d'entrée de la vue 3D qui sépare les gestes (souris, doigt, stylet) des actions de navigation, prévue dès le jalon 1. Le mode tactile complet (navigation 3D par gestes, remplacement du survol au doigt, disposition adaptée) est prévu au socle v3.
 <<<
 COMMENT: >>>
 Décidé par Fab le 23 novembre 2026.
@@ -771,7 +808,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: CU-03
 - TYPE: Parent
+  VALUE: CU-04
+- TYPE: Parent
   VALUE: CU-05
+- TYPE: Parent
+  VALUE: CU-06
 
 [TEXT]
 STATEMENT: >>>
@@ -860,7 +901,10 @@ VERIFICATION: Inspection
 STATUT: Validé
 TITLE: Interface d'extension stable
 STATEMENT: >>>
-Offrir une interface d'extension stable et versionnée, pour que les modules métier survivent aux mises à jour du socle.
+Offrir une interface d'extension stable et versionnée, pour que les modules métier survivent aux mises à jour du socle : après une mise à jour mineure, le code d'un module se recompile sans modification ; une mise à jour majeure incompatible est annoncée à l'avance par des dépréciations, livrée avec un guide de migration, et permet de garder l'ancienne version du socle installée le temps d'adapter un module.
+<<<
+COMMENT: >>>
+Règle de compatibilité lors d'une mise à jour majeure du socle décidée par Fab le 13 décembre 2026 (analyse de cohérence du 10 décembre 2026, point M8) : dépréciation préalable (EXT-0606), guide de migration (EXT-0605), modules du dépôt adaptés en même temps que le socle (EXT-0607), refus propre d'un module non adapté avec conservation de ses données (EXT-0603, EXF-0705), installation côte à côte (EXT-0608). Le socle n'offre pas deux versions majeures de l'interface à la fois.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -927,9 +971,9 @@ TITLE: Contraintes de développement
 
 [TEXT]
 STATEMENT: >>>
-Le logiciel est développé directement en C++20 avec Qt 6 pour l'interface et Open CASCADE pour le noyau géométrique. Python n'intervient qu'à deux endroits : des prototypes jetables qui lèvent les risques techniques avant le codage, et le langage de script et de modules métier (BES-F-13). La gestion de configuration se fait sous Git ; le dépôt PersoCAO a été créé par Fab sur GitHub ; il est public depuis le 18 novembre 2026.
+Le logiciel est développé directement en C++20 avec Qt 6 pour l'interface et Open CASCADE pour le noyau géométrique. Dans le logiciel, Python n'intervient qu'à deux endroits : des prototypes jetables qui lèvent les risques techniques avant le codage, et le langage des macros (BES-F-13). Les modules métier sont écrits en C++ contre l'interface d'extension (BES-T-06) ; un module peut fournir ses propres scripts Python. L'outillage de gestion des exigences (StrictDoc, ``tools/``) est aussi en Python. La gestion de configuration se fait sous Git ; le dépôt PersoCAO a été créé par Fab sur GitHub ; il est public depuis le 18 novembre 2026.
 
-La spécification technique précise ces contraintes : Windows 10 (22H2), Windows 11 et Ubuntu 24.04 LTS, en x86-64 et en ARM64 (EXT-0101) ; une Surface Pro X (SQ1, 8 Go) comme configuration de référence des performances et un PC de bureau à 16 Go comme configuration requise (EXT-0104) ; commentaires et identifiants du code en français, sans accents dans les identifiants ; au moins 95 % des lignes couvertes par les tests automatisés.
+La spécification technique précise ces contraintes : Windows 10 (22H2), Windows 11 et Ubuntu 24.04 LTS, en x86-64 et en ARM64 (EXT-0101) ; une Surface Pro X (SQ1, 8 Go) comme configuration de référence des performances et configuration minimale, et un PC de bureau à 16 Go comme configuration recommandée (EXT-0104) ; commentaires et identifiants du code en français, sans accents dans les identifiants ; au moins 95 % des lignes couvertes par les tests automatisés.
 <<<
 
 [[SECTION]]
@@ -956,7 +1000,7 @@ Chaque prototype répond à une seule question, puis il est jeté : seuls ses en
      - Question à trancher
      - Langage
    * - Viewer 3D
-     - Peut-on afficher, naviguer et sélectionner faces et arêtes avec fluidité dans une fenêtre Qt, sur Windows et sur Linux ? Le prototype fixe aussi le contenu de l'assemblage et de la pièce de référence des bancs de performance (EXT-0104).
+     - Peut-on afficher, naviguer et sélectionner faces et arêtes avec fluidité dans une fenêtre Qt, sur Windows et sur Linux, en x86-64 et en ARM64 (EXT-0101) ? Il vérifie la disponibilité de PySide6 et d'OCP sous Windows ARM64 et la version d'OpenGL utilisable sur la Surface Pro X (EXT-0104). Le prototype fixe aussi le contenu de l'assemblage et de la pièce de référence des bancs de performance (EXT-0104).
      - Python (PySide6 et OCP), pour aller vite
    * - Solveur d'esquisse
      - Une bibliothèque existante à licence compatible (PlaneGCS, LGPL ; SolveSpace, GPLv3, est exclu) résout-elle de façon stable les esquisses visées ? Le prototype fixe aussi le critère de stabilité du solveur (PO-05, EXF-1909).
@@ -965,7 +1009,7 @@ Chaque prototype répond à une seule question, puis il est jeté : seuls ses en
      - Une face référencée par une opération garde-t-elle son identité quand on modifie une cote en amont ?
      - Python
    * - Chargement des modules
-     - Peut-on charger un module compilé séparément, sans recompiler le socle, sur les deux systèmes ?
+     - Peut-on charger un module C++ compilé séparément, sans recompiler le socle, sur les deux systèmes et les deux architectures ?
      - C++
 
 Dans le produit final, l'API de script Python est exposée par une liaison (pybind11) au-dessus du cœur C++, sur le modèle de logiciels de CAO existants.
@@ -980,11 +1024,11 @@ TITLE: Hors périmètre
 
 [TEXT]
 STATEMENT: >>>
-- Lecture ou écriture de formats propriétaires d'autres logiciels de CAO en version 1 : le cadre légal est à étudier avant toute décision (voir points ouverts).
+- Lecture ou écriture de formats propriétaires d'autres logiciels de CAO dans le socle v1 : le cadre légal est à étudier avant toute décision (voir points ouverts).
 - Cloud, travail collaboratif en ligne, comptes utilisateurs, gestion de licences.
 - Gestion de données produit (PLM/PDM) : versions de pièces, workflows de validation, à plusieurs utilisateurs avec un serveur ; une gestion légère pour un utilisateur seul est intégrée au besoin (BES-F-16).
-- Calcul par éléments finis, usinage et gestion de données produit, dans la version 1 : prévus dans le socle v2 (BES-F-14, BES-F-15 et BES-F-16).
-- macOS et le module pour graphistes, dans la version 1.
+- Calcul par éléments finis, usinage et gestion de données produit, dans le socle v1 : prévus dans le socle v2 (BES-F-14, BES-F-15 et BES-F-16).
+- macOS et le module pour graphistes, dans le socle v1.
 - Ressemblance visuelle avec un logiciel existant.
 <<<
 
@@ -1004,13 +1048,13 @@ Les jalons démarrent une fois le V descendant terminé. Les jalons 1 à 5 forme
      - Contenu
      - Besoins couverts
    * - 1. Base
-     - Fenêtre principale, viewer 3D (rotation, zoom, déplacement), sélection, arbre de spécifications, compas, repères, chargement des modules.
-     - BES-F-04, 08, 17, 21 à 27
+     - Fenêtre principale, viewer 3D (rotation, zoom, déplacement), sélection, arbre de construction, indicateur d'orientation, repères, chargement des modules.
+     - BES-F-04, 08, 17 ; BES-F-21 à 27 (base, complétés aux jalons suivants)
    * - 2. Pièces
-     - Esquisses 2D contraintes, extrusion, poche, révolution, congés, chanfreins, dépouilles, répétitions, symétrie, historique paramétrique modifiable.
+     - Esquisses 2D contraintes, extrusion, poche, révolution, perçage, congés, chanfreins, dépouilles, coque, répétitions, symétrie, pièces multi-corps, historique paramétrique modifiable, annuler et rétablir, paramètres et formules, format de projet, échanges STEP, IGES et STL.
      - BES-F-01, 02, 03, 06, 07, 12, 19
    * - 3. Assemblages
-     - Arbre de produit, contraintes d'assemblage (coïncidence, contact, décalage, angle), détection des collisions, mesures, nomenclature.
+     - Arbre de l'assemblage, contraintes d'assemblage (coïncidence, contact, distance, angle, parallélisme, perpendicularité, concentricité), détection des interférences, mesures, nomenclature.
      - BES-F-05, 11, 20
    * - 4. Mises en plan
      - Vues 2D et coupes à partir du 3D, cotation, nomenclature, export DXF et PDF.
@@ -1022,19 +1066,19 @@ Les jalons démarrent une fois le V descendant terminé. Les jalons 1 à 5 forme
      - Macros, module de calcul de structure (RDM et éléments finis), usinage, gestion de données produit légère.
      - BES-F-13, 14, 15, 16
    * - 7. Socle v3
-     - Reconstruction d'une pièce depuis sa mise en plan.
-     - BES-F-18
+     - Reconstruction d'une pièce depuis sa mise en plan ; congés avancés, coque à épaisseurs multiples, export d'une vue seule en vraie grandeur ; mode tactile complet ; icônes personnalisées des outils et des indicateurs.
+     - BES-F-18 ; EXF-0113, EXF-0114, EXF-0908 ; BES-F-27 (mode tactile complet) ; BES-F-22 (icônes)
    * - 8. Modules métier
      - Aéronautique (profils d'ailes, import de profils), automobile, marine, spatial.
      - Besoins propres à chaque module
    * - 9. macOS
      - Portage macOS, puis module pour graphistes 2D et 3D.
-     - Hors version 1
+     - Hors socle v1
    * - 10. Solveur maison
      - Solveur de contraintes d'esquisse propre au projet, inspiré des solveurs existants, puis amélioré ; comparé au solveur de bibliothèque sur le corpus d'esquisses de EXT-1004.
      - BES-F-19
 
-Le solveur de contraintes d'esquisse est la partie la plus difficile du jalon 2. La version finale est d'abord construite avec une bibliothèque existante (PlaneGCS, sous LGPL, est la piste retenue ; le choix définitif relève de la conception générale), appelée à travers une interface propre au projet. Le jalon 10, postérieur à la version finale, la remplace par un solveur maison sans toucher au reste du socle (PO-T-11). L'ordre entre les jalons 6 à 10 reste à confirmer ; l'interface d'extension (BES-F-08) est posée dès le jalon 1 pour que le jalon 7 soit possible sans toucher au socle.
+Le solveur de contraintes d'esquisse est la partie la plus difficile du jalon 2. La version finale est d'abord construite avec une bibliothèque existante (PlaneGCS, sous LGPL, est la piste retenue ; le choix définitif relève de la conception générale), appelée à travers une interface propre au projet. Le jalon 10, postérieur à la version finale, la remplace par un solveur maison sans toucher au reste du socle (PO-T-11). L'ordre entre les jalons 6 à 10 reste à confirmer ; l'interface d'extension (BES-F-08, BES-T-06) est posée dès le jalon 1 pour que le jalon 8 (modules métier) soit possible sans toucher au socle.
 <<<
 
 [[/SECTION]]
@@ -1049,15 +1093,17 @@ STATEMENT: >>>
 - ☑ Relire les méthodes de vérification (champ VERIFICATION) des BES-F et BES-T : validées par Fab le 18 novembre 2026.
 - ☑ BES-T-10 (précision de calcul) : énoncé conservé tel quel et validé.
 - ☑ Trancher la priorité de BES-F-16 : passée en Souhaitable (cible Socle v2).
-- ☑ Décliner en exigences mesurables les besoins non vérifiables tels quels : fait dans la spécification fonctionnelle (EXF, v1.0) et la spécification technique (EXT, v1.0), validées le 23 novembre 2026, sauf EXF-1909.
+- ☑ Décliner en exigences mesurables les besoins non vérifiables tels quels : fait dans la spécification fonctionnelle (EXF, v1.0) et la spécification technique (EXT, v1.0), validées le 23 novembre 2026 ; EXF-1909 validée le 13 décembre 2026.
 - ☐ Étudier le cadre légal de la lecture et de l'écriture des formats propriétaires d'autres logiciels de CAO (interopérabilité), puis décider s'il entre dans une version ultérieure.
 - ☑ Choisir la distribution Linux de référence : Ubuntu 24.04 LTS, en x86-64 et en ARM64 (EXT-0101, 18 novembre 2026).
 - ☑ Décider si PersoCAO restera privé ou pourra être publié un jour : cela conditionne le choix de licence et les obligations liées à Qt et Open CASCADE. Décision initiale : PersoCAO restera privé. Décision du 18 novembre 2026 : le dépôt est public ; les licences GPL sont exclues des dépendances (spécification technique, EXT-0702) et PersoCAO est publié sous MPL 2.0 (EXT-0706).
 - ☐ Valider la liste des prototypes de levée de risque.
 - ☑ Valider BES-F-21 à BES-F-27 (ergonomie de l'interface) et les EXF qui en découlent (EXF-1911, EXF-0508, EXF-1105 à EXF-1109) : validés par Fab le 10 décembre 2026.
-- ☐ Préciser ce que recouvrent les niveaux de développement (le niveau 3 étant celui du travail graphique détaillé).
+- ☑ Préciser ce que recouvrent les niveaux de développement : remplacés par les cibles socle v1, v2 et v3 ; le travail graphique détaillé (icônes personnalisées des outils et des indicateurs) est prévu au socle v3, avec des icônes génériques d'ici là (13 décembre 2026).
+- ☑ Appliquer les arbitrages de l'analyse de cohérence du 10 décembre 2026 (13 décembre 2026).
+- ☑ Fixer la règle de compatibilité des modules métier lors d'une mise à jour majeure du socle : dépréciation préalable, guide de migration, modules du dépôt adaptés en même temps, refus propre, installation côte à côte (BES-T-06, EXT-0605 à EXT-0608, 13 décembre 2026).
 - ☑ Choisir le nom définitif (« PersoCAO » est un nom de travail).
-- ☐ Fixer le critère mesurable de stabilité du solveur d'esquisse (PO-05) à l'issue du prototype « Solveur d'esquisse », puis valider EXF-1909.
+- ☐ Fixer le critère mesurable de stabilité du solveur d'esquisse (PO-05) à l'issue du prototype « Solveur d'esquisse », et le reporter dans EXF-1909 (validée le 13 décembre 2026 sous cette réserve).
 
 Prochaines étapes : spécification IHM (exigences EXI), puis étude de faisabilité et conception générale (CON), qui planifie les prototypes de levée de risque.
 <<<
