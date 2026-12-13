@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: PersoCAO – Spécification technique
-VERSION: 1.0
+VERSION: 1.1
 
 [GRAMMAR]
 ELEMENTS:
@@ -52,7 +52,7 @@ ELEMENTS:
 
 [TEXT]
 STATEMENT: >>>
-Cette spécification décline chaque besoin technique (BES-T) de reqs/01_besoin.sdoc, version 1.0, en exigences techniques (EXT) mesurables. Chaque exigence donne son énoncé, son critère d'acceptation (champ ACCEPTATION) et sa méthode de vérification, et cite son ou ses besoins parents. Les UID suivent le besoin principal : EXT-0101 à EXT-0199 pour BES-T-01, EXT-1001 et suivants pour BES-T-10.
+Cette spécification décline chaque besoin technique (BES-T) de reqs/01_besoin.sdoc, version 1.2, en exigences techniques (EXT) mesurables. Chaque exigence donne son énoncé, son critère d'acceptation (champ ACCEPTATION) et sa méthode de vérification, et cite son ou ses besoins parents. Les UID suivent le besoin principal : EXT-0101 à EXT-0199 pour BES-T-01, EXT-1001 et suivants pour BES-T-10.
 
 La priorité d'une exigence est celle de son besoin principal. Une exigence peut être vérifiée par une méthode plus forte que son besoin (un test là où le besoin prévoit une inspection) quand un critère mesurable existe.
 
@@ -73,13 +73,13 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Systèmes d'exploitation cibles
 STATEMENT: >>>
-Le socle s'exécute sur Windows 10 (22H2), Windows 11 et Ubuntu 24.04 LTS, chacun en architecture x86-64 et ARM64. Aucune version 32 bits n'est produite.
+Le socle s'exécute sur Windows 10 (22H2) en architecture x86-64, et sur Windows 11 et Ubuntu 24.04 LTS en architectures x86-64 et ARM64. Aucune version 32 bits n'est produite.
 <<<
 ACCEPTATION: >>>
 La suite de tests automatisés (EXT-0903) et le scénario de démonstration du socle passent sur chaque couple système et architecture, sur une installation neuve.
 <<<
 COMMENT: >>>
-ARM64 ajouté et Ubuntu 24.04 LTS retenu comme distribution Linux de référence par Fab le 18 novembre 2026 (PO-T-01). Windows 10 n'existe en ARM64 que sur peu de machines : le test ARM64 sous Windows peut se limiter à Windows 11.
+ARM64 ajouté et Ubuntu 24.04 LTS retenu comme distribution Linux de référence par Fab le 18 novembre 2026 (PO-T-01). Windows 10 n'existe en ARM64 que sur peu de machines : il n'est visé qu'en x86-64 (décision de Fab du 13 décembre 2026, analyse de cohérence du 10 décembre 2026, point M9).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -130,13 +130,18 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Configurations matérielles
 STATEMENT: >>>
-Deux configurations matérielles sont définies. La configuration de référence des performances (EXT-0501, EXT-0502) est une Microsoft Surface Pro X avec processeur Microsoft SQ1 et 8 Go de mémoire (ARM64, Windows 11). La configuration de bureau requise est un PC x86-64 sous Windows 10, Windows 11 ou Ubuntu 24.04 LTS, avec 16 Go de mémoire, 5 Go d'espace disque libre, un processeur 4 cœurs et une carte graphique compatible OpenGL 4.5 : le socle s'y installe et toutes ses fonctions y marchent.
+Deux configurations matérielles sont définies ; sur chacune, le socle s'installe et toutes ses fonctions marchent.
+
+- La configuration de référence des performances (EXT-0501, EXT-0502), qui est aussi la configuration minimale, est une Microsoft Surface Pro X avec processeur Microsoft SQ1 et 8 Go de mémoire (ARM64, Windows 11). L'API graphique exigée y est la version d'OpenGL disponible sur cette machine, fixée par le prototype viewer 3D.
+- La configuration de bureau recommandée est un PC x86-64 sous Windows 10, Windows 11 ou Ubuntu 24.04 LTS, avec 16 Go de mémoire, 5 Go d'espace disque libre, un processeur 4 cœurs et une carte graphique compatible OpenGL 4.5.
 <<<
 ACCEPTATION: >>>
 Le scénario de démonstration complet passe sur une machine de chaque configuration ; les bancs de performance de EXT-0501 et EXT-0502 passent sur la Surface Pro X.
 <<<
 COMMENT: >>>
 Décisions de Fab du 18 novembre 2026 (PO-T-02). La configuration de bureau reprend celle qu'Ansys recommande pour SCADE (16 Go de mémoire, environ 4,5 Go de disque, Windows 10 et 11, Ubuntu 22.04 et 24.04). Ansys ne fixe ni processeur ni carte graphique : processeur 4 cœurs et OpenGL 4.5 validés par Fab.
+
+Configuration de bureau « recommandée » (et non plus « requise ») et Surface Pro X comme configuration minimale : décision de Fab du 10 décembre 2026 (analyse de cohérence, point H5). La Surface Pro X n'a pas de pilote OpenGL natif : le pack de compatibilité OpenGL de Microsoft annoncé en 2020 couvrait OpenGL 3.3 ; le prototype viewer 3D fixera la version utilisable.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -276,7 +281,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Version de format
 STATEMENT: >>>
-Chaque fichier projet porte le numéro de version de son format, lisible sans décoder le reste du fichier.
+Chaque fichier de document (EXT-0301) porte le numéro de version de son format, lisible sans décoder le reste du fichier.
 <<<
 ACCEPTATION: >>>
 Pour chaque version de format publiée, un fichier de référence est lu et sa version est extraite correctement.
@@ -300,7 +305,7 @@ ACCEPTATION: >>>
 Un corpus de projets de référence, au moins un par version de format publiée, est conservé dans le dépôt. À chaque intégration continue, chaque projet est ouvert puis recalculé, et ses grandeurs de contrôle (volume, aire, centre de gravité, nombre de faces, valeurs des paramètres) sont égales aux valeurs de référence à la tolérance de EXT-1002.
 <<<
 RATIONALE: >>>
-Rend vérifiable « lisible par toutes les versions suivantes » (point E6 de l'analyse de cohérence).
+Rend vérifiable « lisible par toutes les versions suivantes » (point E6 de l'analyse de cohérence du 18 novembre 2026, ``docs/analyses/analyse_coherence_besoin_2026-11-18.md``).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -317,7 +322,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Projet d'une version plus récente
 STATEMENT: >>>
-À l'ouverture d'un projet écrit dans une version de format plus récente que celle du logiciel, le logiciel affiche un message explicite (versions du fichier et du logiciel), ne plante pas et ne modifie pas le fichier.
+À l'ouverture d'un document écrit dans une version de format plus récente que celle du logiciel, le logiciel affiche un message explicite (versions du fichier et du logiciel), ne plante pas et ne modifie pas le fichier.
 <<<
 ACCEPTATION: >>>
 Un fichier de test portant une version de format future est ouvert : message affiché, fichier inchangé (empreinte identique avant et après).
@@ -399,7 +404,7 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Récupération après plantage
 STATEMENT: >>>
-Au démarrage qui suit un arrêt anormal, le logiciel détecte les sauvegardes automatiques plus récentes que les projets enregistrés et propose de les restaurer ou de les écarter. Écarter une sauvegarde ne la supprime qu'après confirmation.
+Au démarrage qui suit un arrêt anormal, le logiciel détecte les sauvegardes automatiques plus récentes que les documents enregistrés et propose de les restaurer ou de les écarter. Écarter une sauvegarde ne la supprime qu'après confirmation.
 <<<
 ACCEPTATION: >>>
 Le processus est tué (équivalent de kill -9 sous Linux, TerminateProcess sous Windows) après une série de modifications. Au redémarrage, la restauration est proposée et le travail perdu ne dépasse pas l'intervalle de sauvegarde automatique.
@@ -855,13 +860,13 @@ VERIFICATION: Test
 STATUT: Validé
 TITLE: Textes et noms de fichiers Unicode
 STATEMENT: >>>
-Les textes, noms de pièces, paramètres et chemins de fichiers acceptent tous les caractères Unicode, accents compris, sous Windows et sous Linux. À la saisie d'une valeur numérique, la virgule et le point sont tous deux acceptés comme séparateur décimal ; l'affichage suit la langue de l'interface (virgule en français).
+Les textes, les noms de documents, de pièces et de dossiers, et les chemins de fichiers acceptent tous les caractères Unicode, accents compris, sous Windows et sous Linux. Les noms de paramètres suivent la règle de EXF-1201 (lettres A à Z sans accents, chiffres et « _ »). À la saisie d'une valeur numérique, la virgule et le point sont tous deux acceptés comme séparateur décimal ; l'affichage suit la langue de l'interface (virgule en français).
 <<<
 ACCEPTATION: >>>
-Enregistrement puis réouverture d'un projet nommé et rangé dans un dossier aux noms accentués, avec des pièces et paramètres accentués : noms identiques. Saisie de « 12,5 » puis de « 12.5 » dans une cote : même valeur, affichée « 12,5 ».
+Enregistrement puis réouverture d'un projet nommé et rangé dans un dossier aux noms accentués, avec des pièces accentuées : noms identiques. Un nom de paramètre accentué est refusé avec un message (EXF-1201). Saisie de « 12,5 » puis de « 12.5 » dans une cote : même valeur, affichée « 12,5 ».
 <<<
 COMMENT: >>>
-Les deux séparateurs acceptés : décision de Fab du 18 novembre 2026 (PO-T-09). Conséquence : dans les formules (BES-F-12), les arguments d'une fonction sont séparés par un point-virgule (décision de Fab du 18 novembre 2026, PO-T-14). Les noms de paramètres sans accents (spécification fonctionnelle, PO-06) restent compatibles.
+Les deux séparateurs acceptés : décision de Fab du 18 novembre 2026 (PO-T-09). Conséquence : dans les formules (BES-F-12), les arguments d'une fonction sont séparés par un point-virgule (décision de Fab du 18 novembre 2026, PO-T-14). Les noms de paramètres restent sans accents (spécification fonctionnelle, PO-06) : contradiction avec l'ancien critère d'acceptation levée par Fab le 10 décembre 2026 (analyse de cohérence, point H1).
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1131,7 +1136,7 @@ Décisions de Fab du 18 novembre 2026 :
 
 PO-T-01 : Ubuntu 24.04 LTS retenu ; architectures x86-64 et ARM64 (EXT-0101).
 
-PO-T-02 : Configuration de référence des performances : Surface Pro X, processeur SQ1, 8 Go ; configuration de bureau requise : celle recommandée pour SCADE, avec processeur 4 cœurs et OpenGL 4.5 (EXT-0104). Le contenu de l'assemblage et de la pièce de référence sera fixé à l'issue du prototype viewer 3D. Recalcul d'une opération simple en moins de 10 secondes (EXT-0502, BES-T-05 mis à jour).
+PO-T-02 : Configuration de référence des performances : Surface Pro X, processeur SQ1, 8 Go ; configuration de bureau recommandée : celle recommandée pour SCADE, avec processeur 4 cœurs et OpenGL 4.5 (EXT-0104). Le contenu de l'assemblage et de la pièce de référence sera fixé à l'issue du prototype viewer 3D. Recalcul d'une opération simple en moins de 10 secondes (EXT-0502, BES-T-05 mis à jour).
 
 PO-T-03 : Intervalle et nombre de sauvegardes automatiques réglables par l'utilisateur (EXT-0401).
 
@@ -1157,7 +1162,14 @@ PO-T-13 : Licence de PersoCAO : MPL 2.0 (EXT-0706).
 
 PO-T-14 : Point-virgule comme séparateur des arguments dans les formules (EXT-0804), à reporter dans la spécification fonctionnelle (BES-F-12).
 
-Aucun point ne reste ouvert. Les exigences sont validées par Fab le 18 novembre 2026 (version 1.0).
+Décisions de Fab des 10 et 13 décembre 2026 (analyse de cohérence du 10 décembre 2026), version 1.1 :
+
+- EXT-0804 : les noms de paramètres restent sans accents (EXF-1201) ; le critère d'acceptation ne porte plus que sur les noms de documents, de pièces et de dossiers.
+- EXT-0104 : la Surface Pro X est aussi la configuration minimale ; la configuration de bureau est recommandée ; la version d'OpenGL exigée sur la Surface Pro X sera fixée par le prototype viewer 3D.
+- EXT-0101 : Windows 10 n'est visé qu'en x86-64.
+- EXT-0302, EXT-0304, EXT-0403 : « document » au lieu de « projet » pour les fichiers (un projet est un dossier de documents).
+
+Les exigences sont validées par Fab le 18 novembre 2026 (version 1.0) et le 13 décembre 2026 (version 1.1). Un point reste en discussion : la règle de compatibilité des modules métier lors d'une mise à jour majeure du socle (BES-T-06).
 <<<
 
 [[/SECTION]]
